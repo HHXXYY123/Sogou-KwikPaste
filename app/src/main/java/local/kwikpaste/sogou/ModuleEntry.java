@@ -2,11 +2,17 @@ package local.kwikpaste.sogou;
 
 import android.app.Application;
 import android.app.KeyguardManager;
+import android.content.BroadcastReceiver;
 import android.content.ClipData;
 import android.content.ClipDescription;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.os.Build;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.Looper;
@@ -46,9 +52,9 @@ public final class ModuleEntry extends XposedModule {
                         Object result = chain.proceed();
                         Application application = (Application) chain.getThisObject();
                         if (!initialized && TARGET.equals(application.getPackageName())) {
-                            initialized = true;
                             new Sync(application).start(param.getClassLoader());
-                            log(Log.INFO, TAG, "in-process clipboard listener started");
+                            initialized = true;
+                            log(Log.INFO, TAG, "in-process clipboard listener started; recovery v2");
                         }
                         return result;
                     });
@@ -59,71 +65,118 @@ public final class ModuleEntry extends XposedModule {
 
     private final class Sync {
         private final Context context;
-        private final ClipboardManager clipboard;
-        private final KeyguardManager keyguard;
-        private final UserManager user;
-        private final PowerManager power;
-        private final File directory;
-        private final NativeTransport transport;
+        private volatile ClipboardManager clipboard;
+        private File directory;
+        private NativeTransport transport;
         private Handler handler;
-        private volatile SharedPreferences prefs;
         private final Handler main = new Handler(Looper.getMainLooper());
         private SogouClipboard sogou;
-        private String inserting;
-        private long insertDeadline;
+        private final SyncRecovery link = new SyncRecovery();
+        private final InboundReceipt inbound = new InboundReceipt();
+        private final Runnable ticker = this::tick;
+        private String pendingText;
+        private boolean listening;
+        private boolean paused = true;
+        private boolean adapterWarning;
         private long lastSystemCopy;
         private String lastSent;
         private long lastSentAt;
-        private String applied;
         private boolean connected;
-        private boolean reconnect;
         private String lastFailure;
-        private long retryAt;
 
         Sync(Context context) {
             this.context = context;
-            clipboard = context.getSystemService(ClipboardManager.class);
-            keyguard = context.getSystemService(KeyguardManager.class);
-            user = context.getSystemService(UserManager.class);
-            power = context.getSystemService(PowerManager.class);
-            directory = new File(context.getNoBackupFilesDir(), "local.kwikpaste.sogou/wetype");
-            transport = new NativeTransport(directory, getModuleApplicationInfo().nativeLibraryDir);
         }
 
         void start(ClassLoader loader) {
             HandlerThread thread = new HandlerThread("SogouKwikPaste");
             thread.start();
             handler = new Handler(thread.getLooper());
-            clipboard.addPrimaryClipChangedListener(() -> handler.post(this::onCopy));
+
             try {
-                if (context.getPackageManager().getPackageInfo(TARGET, 0).versionCode == SogouClipboard.VERSION) {
-                    sogou = new SogouClipboard(ModuleEntry.this, loader, this::captureSogou,
-                            text -> handler.post(() -> send(text, true)));
-                    log(Log.INFO, TAG, "Sogou clipboard adapter ready");
-                }
+                sogou = new SogouClipboard(ModuleEntry.this, loader, this::captureSogou,
+                        text -> handler.post(() -> send(text, true)));
+                log(Log.INFO, TAG, "Sogou clipboard adapter ready");
             } catch (Exception | LinkageError failure) {
                 log(Log.WARN, TAG, "Sogou clipboard adapter unavailable: " + failure.getClass().getSimpleName());
             }
-            handler.post(this::tick);
+            handler.post(() -> {
+                observeRecoveryEvents();
+                schedule(0);
+            });
+        }
+
+        private void schedule(long delay) {
+            handler.removeCallbacks(ticker);
+            handler.postDelayed(ticker, delay);
+        }
+
+        private void resumeSoon() {
+            link.wake();
+            schedule(250);
+        }
+
+        private void pause() {
+            paused = true;
+            link.pause();
+            pendingText = null;
+            inbound.reopened();
+            lastSent = null;
+        }
+
+        private void observeRecoveryEvents() {
+            try {
+                IntentFilter events = new IntentFilter(Intent.ACTION_USER_UNLOCKED);
+                events.addAction(Intent.ACTION_USER_PRESENT);
+                events.addAction(Intent.ACTION_SCREEN_ON);
+                events.addAction(Intent.ACTION_SCREEN_OFF);
+                BroadcastReceiver receiver = new BroadcastReceiver() {
+                    @Override public void onReceive(Context c, Intent intent) {
+                        if (Intent.ACTION_SCREEN_OFF.equals(intent.getAction())) pause();
+                        else resumeSoon();
+                    }
+                };
+                if (Build.VERSION.SDK_INT >= 33) {
+                    context.registerReceiver(receiver, events, null, handler, Context.RECEIVER_NOT_EXPORTED);
+                } else {
+                    context.registerReceiver(receiver, events, null, handler);
+                }
+            } catch (RuntimeException failure) {
+                log(Log.WARN, TAG, "wake events unavailable; using periodic checks");
+            }
+            try {
+                ConnectivityManager manager = context.getSystemService(ConnectivityManager.class);
+                manager.registerDefaultNetworkCallback(new ConnectivityManager.NetworkCallback() {
+                    @Override public void onAvailable(Network network) { resumeSoon(); }
+                    @Override public void onLost(Network network) { link.pause(); }
+                }, handler);
+            } catch (RuntimeException failure) {
+                // Permissions belong to the host IME. Recovery must not require this callback.
+                log(Log.WARN, TAG, "network events unavailable; using periodic checks");
+            }
+        }
+
+        private boolean unlocked() {
+            return context.getSystemService(UserManager.class).isUserUnlocked()
+                    && context.getSystemService(PowerManager.class).isInteractive()
+                    && !context.getSystemService(KeyguardManager.class).isKeyguardLocked();
         }
 
         private boolean sharing() {
-            if (!power.isInteractive() || !user.isUserUnlocked() || keyguard.isKeyguardLocked()) return false;
+            if (!unlocked()) return false;
             String ime = Settings.Secure.getString(context.getContentResolver(), Settings.Secure.DEFAULT_INPUT_METHOD);
             if (ime == null || !ime.startsWith(TARGET + "/")) return false;
-            if (prefs == null) prefs = getRemotePreferences(SyncConfig.GROUP);
+            SharedPreferences prefs = getRemotePreferences(SyncConfig.GROUP);
             return prefs.getBoolean(SyncConfig.READY, false) && prefs.getBoolean(SyncConfig.ENABLED, false);
         }
 
         private boolean sogouMode() {
-            SharedPreferences current = prefs;
-            return current != null && SyncConfig.SOGOU.equals(current.getString(SyncConfig.MODE, SyncConfig.SYSTEM));
+            return SyncConfig.SOGOU.equals(getRemotePreferences(SyncConfig.GROUP)
+                    .getString(SyncConfig.MODE, SyncConfig.SYSTEM));
         }
 
         private boolean captureSogou() {
-            SharedPreferences current = prefs;
-            if (current == null || !current.getBoolean(SyncConfig.READY, false)
-                    || !current.getBoolean(SyncConfig.ENABLED, false) || !sogouMode()) return false;
+            if (sogou == null || clipboard == null || !sharing() || !sogouMode()) return false;
             ClipDescription clip = clipboard.getPrimaryClipDescription();
             PersistableBundle flags = clip == null ? null : clip.getExtras();
             return flags == null || (!flags.getBoolean(REMOTE) && !flags.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE));
@@ -132,32 +185,55 @@ public final class ModuleEntry extends XposedModule {
         private void tick() {
             try {
                 if (!sharing()) {
-                    if (connected) reconnect = true;
+                    if (!paused) pause();
                     return;
                 }
-                if (android.os.SystemClock.elapsedRealtime() < retryAt) return;
-                prepare();
-                if (applied != null) {
-                    transport.request("ack", "receipt", applied);
-                    applied = null;
+                if (paused) {
+                    paused = false;
+                    link.wake();
                 }
-                JSONObject response = transport.request("poll", null, null);
-                String receipt = response.optString("receipt", null);
-                String text = response.optString("text", null);
-                if (receipt != null && ClipboardRules.eligible(text, false, false) && sharing()) {
-                    if (sogouMode()) {
-                        if (sogou != null) writeSogouClipboard(text, receipt);
-                    } else if (writeSystemClipboard(text, receipt)) {
-                        applied = receipt;
-                        Log.d(TAG, "remote clipboard written inside IME");
+                if (!link.ready(SystemClock.elapsedRealtime())) return;
+                if (clipboard == null) clipboard = context.getSystemService(ClipboardManager.class);
+                if (!listening) {
+                    try {
+                        clipboard.addPrimaryClipChangedListener(() -> handler.post(this::onCopy));
+                        listening = true;
+                    } catch (RuntimeException failure) {
+                        if (!sogouMode()) throw failure;
                     }
                 }
-                markConnected();
+                if (sogouMode() && sogou == null) {
+                    if (!adapterWarning) log(Log.WARN, TAG, "unsupported Sogou clipboard; system clipboard unchanged");
+                    adapterWarning = true;
+                    return;
+                }
+                prepare();
+                acknowledge();
+                if (inbound.canPoll()) {
+                    JSONObject response = transport.request("poll", null, null);
+                    markConnected();
+                    String receipt = response.optString("receipt", null);
+                    String text = response.optString("text", null);
+                    if (receipt == null) return;
+                    if (!ClipboardRules.eligible(text, false, false)) throw new IOException("invalid clipboard response");
+                    if (inbound.received(receipt)) pendingText = text;
+                    else acknowledge();
+                }
+                if (!sharing()) { pause(); return; }
+                if (inbound.due(SystemClock.elapsedRealtime())) deliver();
             } catch (Exception | LinkageError failure) {
                 markFailure("poll", failure);
             } finally {
-                handler.postDelayed(this::tick, 2000);
+                schedule(2000);
             }
+        }
+
+        private void acknowledge() throws Exception {
+            String receipt = inbound.ack();
+            if (receipt == null) return;
+            transport.request("ack", "receipt", receipt);
+            inbound.acknowledged();
+            pendingText = null;
         }
 
         private void onCopy() {
@@ -184,6 +260,7 @@ public final class ModuleEntry extends XposedModule {
             try {
                 if (!ClipboardRules.eligible(text, false, false) || !sharing() || sogouMode() != nativeClipboard) return;
                 if (text.equals(lastSent) && SystemClock.elapsedRealtime() - lastSentAt < 1500) return;
+                link.ready(SystemClock.elapsedRealtime()); // also detect long sleep before the next tick
                 prepare();
                 if (!sharing() || sogouMode() != nativeClipboard) return;
                 transport.request("send", "text", text);
@@ -196,33 +273,35 @@ public final class ModuleEntry extends XposedModule {
             }
         }
 
-        private void writeSogouClipboard(String text, String receipt) {
-            if (inserting != null && SystemClock.elapsedRealtime() < insertDeadline) return;
-            inserting = receipt;
-            insertDeadline = SystemClock.elapsedRealtime() + 8000;
+        private void deliver() {
+            long attempt = inbound.begin(SystemClock.elapsedRealtime());
+            String text = pendingText;
+            if (!sogouMode()) {
+                finishWrite(attempt, writeSystemClipboard(text, inbound.pending()));
+                return;
+            }
             main.post(() -> {
                 try {
+                    if (!inbound.current(attempt)) return;
                     if (!sharing() || !sogouMode()) {
-                        finishSogouWrite(receipt, false);
+                        handler.post(() -> finishWrite(attempt, false));
                         return;
                     }
-                    sogou.put(text, success -> finishSogouWrite(receipt, success));
+                    sogou.put(text, success -> handler.post(() -> finishWrite(attempt, success)));
                 } catch (Exception | LinkageError failure) {
                     Log.w(TAG, "Sogou clipboard write failed: " + failure.getClass().getSimpleName());
-                    finishSogouWrite(receipt, false);
+                    handler.post(() -> finishWrite(attempt, false));
                 }
             });
         }
 
-        private void finishSogouWrite(String receipt, boolean success) {
-            handler.post(() -> {
-                if (!receipt.equals(inserting)) return;
-                inserting = null;
-                if (success) {
-                    applied = receipt;
-                    Log.d(TAG, "remote text committed to Sogou clipboard");
-                }
-            });
+        private void finishWrite(long attempt, boolean success) {
+            if (!success) inbound.failed(attempt, SystemClock.elapsedRealtime());
+            else if (inbound.committed(attempt)) {
+                pendingText = null;
+                Log.d(TAG, "remote clipboard committed inside IME");
+                schedule(0);
+            }
         }
 
         private boolean writeSystemClipboard(String text, String receipt) {
@@ -243,6 +322,20 @@ public final class ModuleEntry extends XposedModule {
         }
 
         private void prepare() throws Exception {
+            if (transport == null) {
+                File storage = context.getNoBackupFilesDir();
+                if (storage == null) throw new IOException("storage unavailable");
+                directory = new File(storage, "local.kwikpaste.sogou/wetype");
+                transport = new NativeTransport(directory, getModuleApplicationInfo().nativeLibraryDir);
+            }
+            if (link.needsClose()) {
+                // reconnect() reuses the HTTP pool and receive cursor. Drop the client, not its identity.
+                transport.request("close", null, null);
+                inbound.reopened();
+                pendingText = null;
+                link.closed();
+                connected = false;
+            }
             File file = new File(directory, "identity.json");
             if (!file.isFile()) {
                 if (!directory.isDirectory() && !directory.mkdirs()) throw new IOException("无法创建同步目录");
@@ -267,23 +360,18 @@ public final class ModuleEntry extends XposedModule {
                     throw failure;
                 }
             }
-            if (reconnect) {
-                transport.request("reconnect", null, null);
-                reconnect = false;
-            }
         }
 
         private void markConnected() {
             if (!connected) log(Log.INFO, TAG, "WeType connected inside IME");
             connected = true;
             lastFailure = null;
-            retryAt = 0;
+            link.success(SystemClock.elapsedRealtime());
         }
 
         private void markFailure(String operation, Throwable failure) {
             connected = false;
-            reconnect = true;
-            retryAt = android.os.SystemClock.elapsedRealtime() + 4000;
+            link.failure(SystemClock.elapsedRealtime());
             String reason = operation + " " + failure.getClass().getSimpleName();
             if (!reason.equals(lastFailure)) log(Log.WARN, TAG, "WeType in-process failure: " + reason);
             lastFailure = reason;

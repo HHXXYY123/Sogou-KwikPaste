@@ -85,8 +85,7 @@ public final class MainActivity extends Activity {
         sogouMode.setMinHeight(dp(52));
         controls.addView(sogouMode);
         try {
-            sogouSupported = getPackageManager().getPackageInfo("com.sohu.inputmethod.sogou", 0)
-                    .versionCode == SogouClipboard.VERSION;
+            sogouSupported = getPackageManager().getApplicationInfo("com.sohu.inputmethod.sogou", 0).enabled;
         } catch (android.content.pm.PackageManager.NameNotFoundException ignored) {
             sogouSupported = false;
         }

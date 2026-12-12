@@ -5,13 +5,13 @@ import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.lang.reflect.Proxy;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 
-/** Adapter for Sogou 20.21.1 (2661). All repository writes use Sogou's own API. */
+/** Match the repository and panel contract instead of rejecting every IME update. */
 final class SogouClipboard {
-    static final long VERSION = 2661;
     private final Class<?> callbackType;
     private final Method getRepository;
     private final Method insert;
@@ -30,6 +30,7 @@ final class SogouClipboard {
         panelCallback.setAccessible(true);
         Method enter = panel.getDeclaredMethod("v");
         Method exit = panel.getDeclaredMethod("x");
+        verifyContract(repository, loader, enter, exit);
         module.hook(insert).setId("sogou_clipboard_entries")
                 .setExceptionMode(XposedModule.ExceptionMode.PROTECTIVE).intercept(chain -> {
                     String text = (String) chain.getArg(0);
@@ -49,6 +50,23 @@ final class SogouClipboard {
                     if (openPanel.get() == chain.getThisObject()) openPanel.clear();
                     return chain.proceed();
                 });
+    }
+
+    private void verifyContract(Class<?> repository, ClassLoader loader, Method enter, Method exit)
+            throws ReflectiveOperationException {
+        Class<?> item = loader.loadClass("com.sogou.clipboard.api.bean.a");
+        Method completion = callbackType.getDeclaredMethod("b", item);
+        if (!callbackType.isInterface() || !callbackType.isAssignableFrom(panelCallback.getType())
+                || Modifier.isStatic(panelCallback.getModifiers())
+                || !Modifier.isStatic(getRepository.getModifiers())
+                || getRepository.getReturnType() != repository) {
+            throw new NoSuchMethodException("incompatible Sogou clipboard repository");
+        }
+        for (Method method : new Method[]{insert, completion, enter, exit}) {
+            if (Modifier.isStatic(method.getModifiers()) || method.getReturnType() != void.class) {
+                throw new NoSuchMethodException("incompatible Sogou clipboard method");
+            }
+        }
     }
 
     void put(String text, Consumer<Boolean> completion) throws ReflectiveOperationException {
