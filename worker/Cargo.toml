@@ -4,6 +4,15 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.92"
 publish = false
+license-file = "../LICENSE"
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+# Keep unwinding: the JNI entrypoint catches panics and returns a safe error.
+panic = "unwind"
 
 [lib]
 name = "wetype_jni"

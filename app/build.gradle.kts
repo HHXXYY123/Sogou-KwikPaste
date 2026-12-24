@@ -7,9 +7,21 @@ android {
         applicationId = "local.kwikpaste.sogou"
         minSdk = 26
         targetSdk = 37
-        versionCode = 8
-        versionName = "0.2.4"
+        versionCode = 9
+        versionName = "0.2.5"
     }
+    buildTypes {
+        getByName("release") {
+            isDebuggable = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            // Preserve cover-install compatibility with the existing private distribution.
+            // Release optimization and certificate identity are independent decisions.
+            signingConfig = signingConfigs.getByName("debug")
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
+    sourceSets.getByName("main").assets.directories.add(layout.buildDirectory.dir("generated/legalAssets").get().asFile.absolutePath)
     packaging {
         jniLibs {
             useLegacyPackaging = true
@@ -35,4 +47,10 @@ val requireWorker by tasks.registering {
         }
     }
 }
-tasks.named("preBuild").configure { dependsOn(requireWorker) }
+val syncLegalNotices by tasks.registering(Sync::class) {
+    from(rootProject.layout.projectDirectory) {
+        include("LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/**")
+    }
+    into(layout.buildDirectory.dir("generated/legalAssets/legal"))
+}
+tasks.named("preBuild").configure { dependsOn(requireWorker, syncLegalNotices) }

@@ -20,11 +20,22 @@ LSPosed 模块，使用快贴的「微信输入法同步」扩展，在 Android 
 ```bash
 rustup target add aarch64-linux-android
 cargo fetch --locked --manifest-path worker/Cargo.toml --target aarch64-linux-android --target x86_64-pc-windows-msvc
-bash build-worker.sh
-./gradlew.bat assembleDebug
+bash build-worker.sh --release
+./gradlew.bat assembleDebug assembleRelease
 python3 tests/runtime_contract.py
 python3 tests/clipboard_reflection_test.py
 python3 tests/candidate_reflection_test.py CandidateTest
+python3 tests/release_contract.py
 ```
 
-调试签名 APK 输出到 `app/build/outputs/apk/debug/app-debug.apk`。
+Release APK 输出到 `app/build/outputs/apk/release/app-release.apk`，启用 R8 代码优化与资源压缩；Rust 同步引擎使用 `opt-level="s"`、Thin LTO，保留 JNI 的 panic 捕获。编译后还须核对 LSPosed 入口、JNI 导出、签名和真机同步，不应只把 Debug APK 改名为 Release。
+
+v0.2.5 ARM64 Release 包为 `3,786,616` 字节（约 `3.79 MB`），相较 v0.2.4 Debug 包的 `6,776,046` 字节减小约 `44.12%`，已包含第三方许可文本。在搜狗 `20.23.0`（`2680`）验证手机→电脑、电脑→键盘顶部候选直接点选，以及搜狗冷启动后先接收再开键盘点选；手机系统剪贴板及原配对/运行配置保持不变。整机重启、实际切网和长时间闲置未在本版本重新验收。
+
+为兼容此前安装，当前 Release 构建继续使用本机既有调试证书签名，但不启用 `debuggable`。它是 Release 优化包，不是独立生产密钥签名包。更换密钥会影响覆盖升级，应作为单独迁移；签名文件不进仓库。`./gradlew.bat assembleDebug` 仍可生成调试包；`runtime_contract.py` 使用该调试输出，首次执行该测试前需先生成一次 Debug APK。
+
+## 许可证
+
+本项目原创部分采用 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE)，自定义标识为 `LicenseRef-MITNC-1.0`。它不是“非商业 MIT”：除协议定义的 Anthropic 及相关排除方外，允许使用、修改、再分发和商用；分发必须保留声明及排除条款。因按主体设限，不属于 OSI 定义的开源许可证，GitHub 可能显示 `Other`。
+
+第三方组件继续遵守各自许可证，**不因本项目选择 MITNC 而被重新许可或限制其上游授权**。详情及保留文本见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和 `licenses/`；这些声明也随 APK 的 `assets/legal/` 一同分发。

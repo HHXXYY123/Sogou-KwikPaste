@@ -1,0 +1,1211 @@
+KOTLIN STDLIB 2.2.10 — LICENSES AND ATTRIBUTION
+
+Artifact: org.jetbrains.kotlin:kotlin-stdlib:2.2.10
+Source release: https://github.com/JetBrains/kotlin/tree/v2.2.10
+Published POM and sources: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.10/
+The upstream compiler NOTICE is retained conservatively, not a claim that the
+compiler is packaged. Third-party stdlib licenses include GWT, Guava, Boost,
+and ThreeTenBP as identified in the same upstream release license/README.md.
+
+==============================================================================
+license/LICENSE.txt
+==============================================================================
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+==============================================================================
+license/COPYRIGHT.txt
+==============================================================================
+/*
+ * Copyright 2010-2024 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+==============================================================================
+license/NOTICE.txt
+==============================================================================
+   =========================================================================
+   ==  NOTICE file corresponding to the section 4 d of                    ==
+   ==  the Apache License, Version 2.0,                                   ==
+   ==  in this case for the Kotlin Compiler distribution.                 ==
+   =========================================================================
+
+   Kotlin Compiler
+   Copyright 2010-2024 JetBrains s.r.o and respective authors and developers
+
+==============================================================================
+license/README.md
+==============================================================================
+The Apache 2 license (given in full in [LICENSE.txt](LICENSE.txt)) applies to all code in this repository which is copyright
+by JetBrains. The following sections of the repository contain third-party code, to which different licenses
+may apply:
+
+## Kotlin Compiler
+
+The following modules contain third-party code and are incorporated into the Kotlin compiler and/or
+the Kotlin IntelliJ IDEA plugin:
+
+ - Path: compiler/backend/src/org/jetbrains/kotlin/codegen/inline/MaxStackFrameSizeAndLocalsCalculator.kt
+     - License: BSD ([license/third_party/asm_license.txt][asm])
+     - Origin: Derived from ASM: a very small and fast Java bytecode manipulation framework, Copyright (c) 2000-2011 INRIA, France Telecom
+   
+ - Path: compiler/backend/src/org/jetbrains/kotlin/codegen/inline/MaxLocalsCalculator.java
+     - License: BSD ([license/third_party/asm_license.txt][asm])
+     - Origin: Derived from ASM: a very small and fast Java bytecode manipulation framework, Copyright (c) 2000-2011 INRIA, France Telecom
+
+ - Path: compiler/backend/src/org/jetbrains/kotlin/codegen/optimization/common/FastMethodAnalyzer.kt
+     - License: BSD ([license/third_party/asm_license.txt][asm])
+     - Origin: Derived from ASM: a very small and fast Java bytecode manipulation framework, Copyright (c) 2000-2011 INRIA, France Telecom
+
+ - Path: compiler/backend/src/org/jetbrains/kotlin/codegen/optimization/common/InstructionLivenessAnalyzer.kt
+     - License: BSD ([license/third_party/asm_license.txt][asm])
+     - Origin: Derived from ASM: a very small and fast Java bytecode manipulation framework, Copyright (c) 2000-2011 INRIA, France Telecom 
+
+ - Path: compiler/backend/src/org/jetbrains/kotlin/codegen/optimization/common/ControlFlowGraph.kt
+     - License: BSD ([license/third_party/asm_license.txt][asm])
+     - Origin: Derived from ASM: a very small and fast Java bytecode manipulation framework, Copyright (c) 2000-2011 INRIA, France Telecom
+
+ - Path: compiler/backend/src/org/jetbrains/kotlin/codegen/optimization/fixStack/FastStackAnalyzer.kt
+     - License: BSD ([license/third_party/asm_license.txt][asm])
+     - Origin: Derived from ASM: a very small and fast Java bytecode manipulation framework, Copyright (c) 2000-2011 INRIA, France Telecom
+
+ - Path: compiler/backend/src/org/jetbrains/kotlin/codegen/optimization/temporaryVals/FastStoreLoadAnalyzer.kt
+     - License: BSD ([license/third_party/asm_license.txt][asm])
+     - Origin: Derived from ASM: a very small and fast Java bytecode manipulation framework, Copyright (c) 2000-2011 INRIA, France Telecom
+
+ - Path: eval4j/src/org/jetbrains/eval4j/interpreterLoop.kt
+     - License: BSD ([license/third_party/asm_license.txt][asm])
+     - Origin: Derived from ASM: a very small and fast Java bytecode manipulation framework, Copyright (c) 2000-2011 INRIA, France Telecom
+
+ - Path: compiler/backend/src/org/jetbrains/kotlin/codegen/optimization/common/OptimizationBasicInterpreter.java
+     - License: BSD ([license/third_party/asm_license.txt][asm])
+     - Origin: Derived from ASM: a very small and fast Java bytecode manipulation framework, Copyright (c) 2000-2011 INRIA, France Telecom
+
+ - Path: js/js.ast
+     - License: BSD ([license/third_party/dart_LICENSE.txt][dart])
+     - Origin: Originally part of the Dart compiler, (c) 2011 the Dart Project Authors,
+
+ - Path: js/js.parser/src/com/google
+      - License: Netscape Public License 1.1 ([license/third_party/rhino_LICENSE.txt][rhino])
+      - Origin: Originally part of GWT, (C) 2007-08 Google Inc., distributed under the Apache 2 license. The code
+        is derived from Rhino, (C) 1997-1999 Netscape Communications Corporation, distributed under the
+        Netscape Public License.
+
+ - Path: libraries/stdlib/src/kotlin/collections
+      - License: Apache 2 ([license/third_party/gwt_license.txt][gwt])
+      - Origin: Derived from GWT, (C) 2007-08 Google Inc.
+
+ - Path: libraries/stdlib/src/kotlin/time
+      - License: 3-clause BSD license ([license/third_party/threetenbp_license.txt][threetenbp])
+      - Origin: Copyright (c) 2007-present, Stephen Colebourne & Michael Nascimento Santos
+
+ - Path: libraries/stdlib/js/src/kotlin/UnsignedJs.kt
+      - License: Apache 2 ([license/third_party/guava_license.txt][guava])
+      - Origin: Derived from Guava's UnsignedLongs, (C) 2011 The Guava Authors
+
+ - Path: libraries/stdlib/jvm/src/kotlin/util/UnsignedJVM.kt
+      - License: Apache 2 ([license/third_party/guava_license.txt][guava])
+      - Origin: Derived from Guava's UnsignedLongs, (C) 2011 The Guava Authors
+
+ - Path: kotlin-native/runtime/src/main/kotlin/kotlin/Unsigned.kt
+      - License: Apache 2 ([license/third_party/guava_license.txt][guava])
+      - Origin: Derived from Guava's UnsignedLongs, (C) 2011 The Guava Authors
+
+ - Path: libraries/stdlib/jvm/src/kotlin/util/MathJVM.kt
+      - License: Boost Software License 1.0 ([license/third_party/boost_LICENSE.txt][boost])
+      - Origin: Derived from boost special math functions, Copyright Eric Ford & Hubert Holin 2001.
+
+ - Path: libraries/stdlib/js/src/kotlin/collections
+      - License: Apache 2 ([license/third_party/gwt_license.txt][gwt])
+      - Origin: Derived from GWT, (C) 2007-08 Google Inc.
+
+ - Path: libraries/stdlib/native-wasm/src/kotlin/collections
+      - License: Apache 2 ([license/third_party/gwt_license.txt][gwt])
+      - Origin: Derived from GWT, (C) 2007-08 Google Inc.
+
+ - Path: libraries/stdlib/js/runtime/longJs.kt
+      - License: Apache 2 ([license/third_party/closure-compiler_LICENSE.txt][closure-compiler])
+      - Origin: Google Closure Library, Copyright 2009 The Closure Library Authors
+
+ - Path: libraries/stdlib/js/src/kotlin/js/math.polyfills.kt
+      - License: Boost Software License 1.0 ([license/third_party/boost_LICENSE.txt][boost])
+      - Origin: Derived from boost special math functions, Copyright Eric Ford & Hubert Holin 2001.
+
+ - Path: libraries/stdlib/wasm/internal/kotlin/wasm/internal/Number2String.kt
+      - License: Apache 2 ([license/third_party/assemblyscript_license.txt][assemblyscript])
+      - Origin: Derived from assemblyscript standard library
+
+ - Path: libraries/tools/kotlin-power-assert
+      - License: Apache 2 ([license/third_party/power_assert_license.txt][power-assert])
+      - Origin: Copyright (C) 2020-2023 Brian Norman
+
+ - Path: plugins/compose
+      - License: Apache 2 ([license/third_party/compose_license.txt][compose])
+      - Origin: Copyright 2019-2024 The Android Open Source Project
+
+ - Path: plugins/lint/android-annotations
+      - License: Apache 2 ([license/third_party/aosp_license.txt][aosp])
+      - Origin: Copyright (C) 2011-15 The Android Open Source Project
+
+ - Path: plugins/lint/lint-api
+      - License: Apache 2 ([license/third_party/aosp_license.txt][aosp])
+      - Origin: Copyright (C) 2011-15 The Android Open Source Project
+
+ - Path: plugins/lint/lint-checks
+      - License: Apache 2 ([license/third_party/aosp_license.txt][aosp])
+      - Origin: Copyright (C) 2011-15 The Android Open Source Project
+
+ - Path: plugins/lint/lint-idea
+      - License: Apache 2 ([license/third_party/aosp_license.txt][aosp])
+      - Origin: Copyright (C) 2011-15 The Android Open Source Project
+
+ - Path: plugins/power-assert
+      - License: Apache 2 ([license/third_party/power_assert_license.txt][power-assert])
+      - Origin: Copyright (C) 2020-2023 Brian Norman
+
+ - Path: wasm/ir/src/org/jetbrains/kotlin/wasm/ir/convertors
+      - License: MIT ([license/third_party/asmble_license.txt][asmble])
+      - Origin: Copyright (C) 2018 Chad Retz
+
+ - Path: compiler/tests-common/tests/org/jetbrains/kotlin/codegen/ir/ComposeLikeGenerationExtension.kt
+      - License: Apache 2 ([license/third_party/aosp_license.txt][aosp])
+      - Origin: Derived from JetPack Compose compiler plugin code, Copyright 2019 The Android Open Source Project
+
+ - Path: libraries/stdlib/wasm/src/kotlin/text/FloatingPointConverter.kt
+   - License: MIT ([license/third_party/asmble_license.txt][asmble])
+   - Origin: Copyright (C) 2018 Chad Retz
+
+ - Path: libraries/stdlib/wasm/src/kotlin/math/fdlibm/
+   - License: SUN ([license/third_party/sun_license.txt][sun])
+   - Origin: Copyright (C) 1993 by Sun Microsystems, Inc.
+
+ - Path: kotlin-native/runtime/src/main/cpp/Utils.cpp
+   - License: Boost Software License 1.0 ([license/third_party/boost_LICENSE.txt][boost])
+   - Origin: Derived from boost hash functions, Copyright 2005-2014 Daniel James
+
+ - Path: prepare/compiler/
+    - License: Apache 2 ([license/third_party/opentelemetry_license.txt][opentelemetry])
+    - Origin: Copyright The OpenTelemetry Authors
+
+## Kotlin Test Data
+
+The following source code is used for testing the Kotlin compiler and/or plugin and is not incorporated into
+any distributions of the compiler, libraries or plugin:
+
+ - Path: third-party/annotations/android
+      - License: Apache 2 ([license/third_party/aosp_license.txt][aosp])
+      - Origin: Copyright (C) 2011-15 The Android Open Source Project
+
+ - Path: third-party/annotations/com/android
+      - License: Apache 2 ([license/third_party/aosp_license.txt][aosp])
+      - Origin: Copyright (C) 2011-15 The Android Open Source Project
+
+ - Path: third-party/annotations/org/eclipse
+      - License: Eclipse Public License v1.0 ([license/third_party/testdata/eclipse_license.txt][eclipse])
+      - Origin: Eclipse JDT, Copyright (c) 2011, 2013 Stephan Herrmann and others.
+
+ - Path: third-party/annotations/androidx
+      - License: Apache 2 ([license/third_party/aosp_license.txt][aosp])
+      - Origin: Copyright (C) 2011-15 The Android Open Source Project
+
+ - Path: third-party/annotations/edu/umd/cs/findbugs
+      - License: LGPL 2.1 ([license/third_party/testdata/findbugs_license.txt][findbugs])
+      - Origin: Bytecode Analysis Framework, Copyright (C) 2005 University of Maryland
+
+ - Path: third-party/java8-annotations/org/eclipse
+      - License: Eclipse Public License v1.0 ([license/third_party/testdata/eclipse_license.txt][eclipse])
+      - Origin: Eclipse JDT, Copyright (c) 2011, 2013 Stephan Herrmann and others.
+
+ - Path: third-party/annotations/io/reactivex
+      - License: Apache 2 ([license/third_party/testdata/rxjava_license.txt][rxjava])
+      - Origin: RxJava, Copyright (c) 2016-present, RxJava Contributors
+
+ - Path: third-party/java8-annotations/org/jspecify
+      - License: Apache 2 ([license/third_party/testdata/jspecify_license.txt][jspecify])
+      - Origin: JSpecify, Copyright (C) 2020 The JSpecify Authors
+
+ - Path: third-party/java9-annotations/org/jspecify
+      - License: Apache 2 ([license/third_party/testdata/jspecify_license.txt][jspecify])
+      - Origin: JSpecify, Copyright (C) 2020 The JSpecify Authors
+
+ - Path: third-party/annotations/lombok
+      - License: MIT ([license/third_party/testdata/lombok_license.txt][lombok])
+      - Origin: Project Lombok, Copyright (C) 2009-2013 The Project Lombok Authors
+
+ - Path: idea/idea-android/tests/org/jetbrains/kotlin/android/AndroidTestBase.java
+      - License: Apache 2 ([license/third_party/aosp_license.txt][aosp])
+      - Origin: Copyright (C) 2011-15 The Android Open Source Project
+
+ - Path: idea/testData/android/lintQuickfix/requiresApi/RequiresApi.java
+      - License: Apache 2 ([license/third_party/aosp_license.txt][aosp])
+      - Origin: Copyright (C) 2011-15 The Android Open Source Project
+
+ - Path: idea/testData/android/lint/IntRange.java
+      - License: Apache 2 ([license/third_party/aosp_license.txt][aosp])
+      - Origin: Copyright (C) 2011-15 The Android Open Source Project
+
+ - Path: idea/testData/android/lint/RequiresPermission.java
+      - License: Apache 2 ([license/third_party/aosp_license.txt][aosp])
+      - Origin: Copyright (C) 2011-15 The Android Open Source Project
+
+ - Path: libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/allOpenSpring/src/org/springframework/stereotype/Component.java
+      - License: Apache 2 ([license/third_party/testdata/spring_license.txt][spring])
+      - Origin: Spring Framework, Copyright 2002-2007 the original author or authors.
+
+ - Path: libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/AndroidDaggerProject
+      - License: Apache 2 ([license/third_party/testdata/dagger_license.txt][dagger])
+      - Origin: Dagger, Copyright (C) 2013 Square, Inc.
+
+ - Path: libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/kapt2
+      - License: Apache 2 ([license/third_party/testdata/dagger_license.txt][dagger])
+      - Origin: Dagger, Copyright (C) 2013 Square, Inc.
+
+ - Path: libraries/tools/kotlin-maven-plugin-test/src/it/test-allopen-spring/src/main/java/org/springframework/stereotype/Component.java
+      - License: Apache 2 ([license/third_party/testdata/spring_license.txt][spring])
+      - Origin: Spring Framework, Copyright 2002-2007 the original author or authors.
+
+## Kotlin Tools and Libraries Tests
+
+The following source code is used for testing the Kotlin tools and/or libraries and is not incorporated into
+any distributions of the tools or libraries:
+
+ - Path: libraries/stdlib/test/time
+      - License: 3-clause BSD license ([license/third_party/threetenbp_license.txt][threetenbp])
+      - Origin: Copyright (c) 2007-present, Stephen Colebourne & Michael Nascimento Santos
+
+ - Path: libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/PluginsDslIT.kt
+      - License: Apache 2 ([license/third_party/gradle_license.txt][gradle])
+      - Origin: Gradle, Copyright 2002-2017 Gradle, Inc.
+
+ - Path: libraries/tools/kotlin-gradle-plugin-integration-tests/target/test-classes/testProject/noArgJpa/src/javax/persistence/Entity.java
+      - License: Eclipse Public License v1.0 ([license/third_party/testdata/eclipse_license.txt][eclipse])
+             and Eclipse Distribution License - v1.0 ([license/third_party/testdata/eclipse_distribution_license.txt][eclipse-distribution])
+      - Origin: javax.persistence, Copyright (c) 2008, 2017 Sun Microsystems, Oracle Corporation.
+
+ - Path: libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/noArgJpa/src/javax/persistence/Entity.java
+      - License: Eclipse Public License v1.0 ([license/third_party/testdata/eclipse_license.txt][eclipse])
+             and Eclipse Distribution License - v1.0 ([license/third_party/testdata/eclipse_distribution_license.txt][eclipse-distribution])
+      - Origin: javax.persistence, Copyright (c) 2008, 2017 Sun Microsystems, Oracle Corporation.
+
+ - Path: libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/noArgJpa/src/javax/persistence/Embeddable.java
+      - License: Eclipse Public License v1.0 ([license/third_party/testdata/eclipse_license.txt][eclipse])
+             and Eclipse Distribution License - v1.0 ([license/third_party/testdata/eclipse_distribution_license.txt][eclipse-distribution])
+      - Origin: javax.persistence, Copyright (c) 2008, 2017 Sun Microsystems, Oracle Corporation.
+
+ - Path: libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/powerAssertSimple
+      - License: Apache 2 ([license/third_party/power_assert_license.txt][power-assert])
+      - Origin: Copyright (C) 2020-2023 Brian Norman
+
+ - Path: libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/nodejs/Platform.kt
+      - License: Apache License 2.0 ([license/third_party/gradle-node-plugin_LICENSE.txt](third_party/gradle-node-plugin_LICENSE.txt))
+      - Origin: Copyright (c) 2013 node-gradle/gradle-node-plugin
+
+## Example Code
+
+The following code is provided as examples and is not incorporated into
+any distributions of the compiler, libraries or plugin:
+
+ - Path: libraries/examples/browser-example/src/js/jquery.js
+      - License: MIT ([license/third_party/jquery_license.txt][jquery])
+      - Origin: jQuery JavaScript Library v1.6.2, Copyright 2011, John Resig
+
+ - Path: libraries/examples/browser-example-with-library/src/js/jquery.js
+      - License: MIT ([license/third_party/jquery_license.txt][jquery])
+      - Origin: jQuery JavaScript Library v1.6.2, Copyright 2011, John Resig
+
+[aosp]: third_party/aosp_license.txt
+[asm]: third_party/asm_license.txt
+[asmble]: third_party/asmble_license.txt
+[assemblyscript]: third_party/assemblyscript_license.txt
+[boost]: third_party/boost_LICENSE.txt
+[closure-compiler]: third_party/closure-compiler_LICENSE.txt
+[compose]: third_party/compose_license.txt
+[dagger]: third_party/testdata/dagger_license.txt
+[dart]: third_party/dart_LICENSE.txt
+[eclipse]: third_party/testdata/eclipse_license.txt
+[eclipse-distribution]: third_party/testdata/eclipse_distribution_license.txt
+[findbugs]: third_party/testdata/findbugs_license.txt
+[gradle]: third_party/gradle_license.txt
+[guava]: third_party/guava_license.txt
+[gwt]: third_party/gwt_license.txt
+[jquery]: third_party/jquery_license.txt
+[jspecify]: third_party/testdata/jspecify_license.txt
+[lombok]: third_party/testdata/lombok_license.txt
+[power-assert]: third_party/power_assert_license.txt
+[rhino]: third_party/rhino_LICENSE.txt
+[rxjava]: third_party/testdata/rxjava_license.txt
+[spring]: third_party/testdata/spring_license.txt
+[sun]: third_party/sun_license.txt
+[threetenbp]: third_party/threetenbp_license.txt
+[opentelemetry]: third_party/opentelemetry_license.txt
+
+==============================================================================
+kotlin-stdlib-2.2.10.pom
+==============================================================================
+<?xml version="1.0" encoding="UTF-8"?>
+<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <!-- This module was also published with a richer model, Gradle metadata,  -->
+  <!-- which should be used instead. Do not delete the following line which  -->
+  <!-- is to indicate to Gradle or any Gradle module metadata file consumer  -->
+  <!-- that they should prefer consuming it instead. -->
+  <!-- do_not_remove: published-with-gradle-metadata -->
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.jetbrains.kotlin</groupId>
+  <artifactId>kotlin-stdlib</artifactId>
+  <version>2.2.10</version>
+  <name>Kotlin Stdlib</name>
+  <description>Kotlin Standard Library</description>
+  <url>https://kotlinlang.org/</url>
+  <licenses>
+    <license>
+      <name>The Apache License, Version 2.0</name>
+      <url>http://www.apache.org/licenses/LICENSE-2.0.txt</url>
+    </license>
+  </licenses>
+  <developers>
+    <developer>
+      <name>Kotlin Team</name>
+      <organization>JetBrains</organization>
+      <organizationUrl>https://www.jetbrains.com</organizationUrl>
+    </developer>
+  </developers>
+  <scm>
+    <connection>scm:git:https://github.com/JetBrains/kotlin.git</connection>
+    <developerConnection>scm:git:https://github.com/JetBrains/kotlin.git</developerConnection>
+    <url>https://github.com/JetBrains/kotlin</url>
+  </scm>
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.jetbrains.kotlin</groupId>
+        <artifactId>kotlin-stdlib-common</artifactId>
+        <version>2.2.10</version>
+      </dependency>
+      <dependency>
+        <groupId>org.jetbrains.kotlin</groupId>
+        <artifactId>kotlin-stdlib-jdk7</artifactId>
+        <version>1.8.0</version>
+      </dependency>
+      <dependency>
+        <groupId>org.jetbrains.kotlin</groupId>
+        <artifactId>kotlin-stdlib-jdk8</artifactId>
+        <version>1.8.0</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>org.jetbrains</groupId>
+      <artifactId>annotations</artifactId>
+      <version>13.0</version>
+      <scope>compile</scope>
+    </dependency>
+  </dependencies>
+</project>
+
+==============================================================================
+license/third_party/boost_LICENSE.txt
+==============================================================================
+Boost Software License - Version 1.0 - August 17th, 2003
+
+Permission is hereby granted, free of charge, to any person or organization
+obtaining a copy of the software and accompanying documentation covered by
+this license (the "Software") to use, reproduce, display, distribute,
+execute, and transmit the Software, and to prepare derivative works of the
+Software, and to permit third-parties to whom the Software is furnished to
+do so, all subject to the following:
+
+The copyright notices in the Software and this entire statement, including
+the above license grant, this restriction and the following disclaimer,
+must be included in all copies of the Software, in whole or in part, and
+all derivative works of the Software, unless such copies or derivative
+works are solely in the form of machine-executable object code generated by
+a source language processor.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT. IN NO EVENT
+SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE BE LIABLE
+FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+==============================================================================
+license/third_party/guava_license.txt
+==============================================================================
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+==============================================================================
+license/third_party/gwt_license.txt
+==============================================================================
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+==============================================================================
+license/third_party/threetenbp_license.txt
+==============================================================================
+Copyright (c) 2007-present, Stephen Colebourne & Michael Nascimento Santos.
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice,
+  this list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+* Neither the name of JSR-310 nor the names of its contributors
+  may be used to endorse or promote products derived from this software
+  without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Source headers: commonMain/generated/_Arrays.kt, commonMain/generated/_Collections.kt, commonMain/generated/_Comparisons.kt, commonMain/generated/_Maps.kt, commonMain/generated/_Ranges.kt, commonMain/generated/_Sequences.kt, commonMain/generated/_Sets.kt, commonMain/generated/_Strings.kt, commonMain/generated/_UArrays.kt, commonMain/generated/_UCollections.kt, commonMain/generated/_UComparisons.kt, commonMain/generated/_URanges.kt, commonMain/generated/_USequences.kt, commonMain/kotlin/collections/CollectionsH.kt, commonMain/kotlin/annotations/ReturnValue.kt, commonMain/kotlin/concurrent/atomics/AtomicArrays.common.kt, commonMain/kotlin/concurrent/atomics/Atomics.common.kt, commonMain/kotlin/contextParameters/ContextOf.kt, commonMain/kotlin/experimental/ExpectRefinement.kt, commonMain/kotlin/internal/serializationUtil.kt, commonMain/kotlin/time/Clocks.kt, jvmMain/generated/_ArraysJvm.kt, jvmMain/generated/_CollectionsJvm.kt, jvmMain/generated/_ComparisonsJvm.kt, jvmMain/generated/_MapsJvm.kt, jvmMain/generated/_SequencesJvm.kt, jvmMain/generated/_StringsJvm.kt, jvmMain/generated/_UArraysJvm.kt, jvmMain/kotlin/coroutines/jvm/internal/GeneratedCodeMarkers.kt, jvmMain/kotlin/internal/serializationUtil.kt, jvmMain/kotlin/jvm/internal/BoxingConstructorMarker.kt, jvmMain/kotlin/AtomicArrays.kt, jvmMain/kotlin/Atomics.kt
+/*
+ * Copyright 2010-2025 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
+ */
+
+Source headers: commonMain/generated/_OneToManyTitlecaseMappings.kt, commonMain/kotlin/collections/Collections.kt, commonMain/kotlin/collections/Maps.kt, commonMain/kotlin/collections/ReversedViews.kt, commonMain/kotlin/collections/Sets.kt, commonMain/kotlin/enums/EnumEntries.kt, commonMain/kotlin/io/encoding/ExperimentalEncodingApi.kt, commonMain/kotlin/text/HexExtensions.kt, commonMain/kotlin/text/HexFormat.kt, commonMain/kotlin/text/Indent.kt, commonMain/kotlin/text/UHexExtensions.kt, commonMain/kotlin/uuid/ExperimentalUuidApi.kt, commonMain/kotlin/UnsignedCommon.kt, jvmMain/kotlin/collections/CollectionsJVM.kt, jvmMain/kotlin/collections/MapsJVM.kt, jvmMain/kotlin/collections/SetsJVM.kt, jvmMain/kotlin/enums/EnumEntriesJVM.kt, jvmMain/kotlin/internal/PlatformImplementations.kt, jvmMain/kotlin/io/encoding/Base64JVM.kt, jvmMain/kotlin/text/CharCategoryJVM.kt, jvmMain/kotlin/text/CharDirectionality.kt, jvmMain/kotlin/util/UnsignedJVM.kt
+/*
+ * Copyright 2010-2023 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
+ */
+
+Source headers: commonMain/kotlin/Comparator.kt, commonMain/kotlin/ExceptionsH.kt, commonMain/kotlin/KotlinH.kt, commonMain/kotlin/collections/AbstractMutableCollection.kt, commonMain/kotlin/collections/AbstractMutableList.kt, commonMain/kotlin/collections/AbstractMutableMap.kt, commonMain/kotlin/collections/AbstractMutableSet.kt, commonMain/kotlin/annotations/Inference.kt, commonMain/kotlin/annotations/Throws.kt, commonMain/kotlin/collections/AbstractCollection.kt, commonMain/kotlin/collections/AbstractList.kt, commonMain/kotlin/collections/AbstractMap.kt, commonMain/kotlin/collections/AbstractSet.kt, commonMain/kotlin/collections/MapAccessors.kt, commonMain/kotlin/collections/MutableCollections.kt, commonMain/kotlin/collections/Sequences.kt, commonMain/kotlin/coroutines/Continuation.kt, commonMain/kotlin/coroutines/CoroutineContextImpl.kt, commonMain/kotlin/coroutines/cancellation/CancellationExceptionH.kt, commonMain/kotlin/coroutines/intrinsics/Intrinsics.kt, commonMain/kotlin/properties/Interfaces.kt, commonMain/kotlin/properties/PropertyReferenceDelegates.kt, commonMain/kotlin/reflect/KClass.kt, commonMain/kotlin/reflect/KType.kt, commonMain/kotlin/reflect/KTypeProjection.kt, commonMain/kotlin/text/CharCategory.kt, commonMain/kotlin/text/StringBuilder.kt, commonMain/kotlin/util/DeepRecursive.kt, commonMain/kotlin/util/KotlinVersion.kt, jvmMain/kotlin/collections/AbstractMutableCollection.kt, jvmMain/kotlin/collections/AbstractMutableList.kt, jvmMain/kotlin/collections/AbstractMutableMap.kt, jvmMain/kotlin/collections/AbstractMutableSet.kt, jvmMain/kotlin/collections/MutableCollectionsJVM.kt, jvmMain/kotlin/concurrent/Locks.kt, jvmMain/kotlin/coroutines/cancellation/CancellationException.kt, jvmMain/kotlin/io/files/Utils.kt, jvmMain/kotlin/util/BigDecimals.kt, jvmMain/kotlin/util/Exceptions.kt, jvmMain/kotlin/Throws.kt, jvmMain/kotlin/jvm/internal/AdaptedFunctionReference.java, jvmMain/kotlin/jvm/internal/FunInterfaceConstructorReference.java, jvmMain/kotlin/jvm/internal/FunctionAdapter.java, jvmMain/kotlin/jvm/internal/TypeParameterReference.kt, jvmMain/jdk7/kotlin/internal/jdk7/JDK7PlatformImplementations.kt, jvmMain/jdk7/kotlin/io/path/ExperimentalPathApi.kt
+/*
+ * Copyright 2010-2020 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
+ */
+
+Source headers: commonMain/kotlin/JsAnnotationsH.kt, commonMain/kotlin/SequencesH.kt, commonMain/kotlin/ioH.kt, commonMain/kotlin/collections/ArrayList.kt, commonMain/kotlin/collections/HashMap.kt, commonMain/kotlin/collections/HashSet.kt, commonMain/kotlin/collections/LinkedHashMap.kt, commonMain/kotlin/collections/LinkedHashSet.kt, commonMain/kotlin/annotations/Multiplatform.kt, commonMain/kotlin/annotations/WasExperimental.kt, commonMain/kotlin/collections/AbstractIterator.kt, commonMain/kotlin/collections/Arrays.kt, commonMain/kotlin/collections/Grouping.kt, commonMain/kotlin/collections/IndexedValue.kt, commonMain/kotlin/collections/Iterables.kt, commonMain/kotlin/collections/Iterators.kt, commonMain/kotlin/collections/MapWithDefault.kt, commonMain/kotlin/collections/Sequence.kt, commonMain/kotlin/collections/SequenceBuilder.kt, commonMain/kotlin/collections/SlidingWindow.kt, commonMain/kotlin/contracts/ContractBuilder.kt, commonMain/kotlin/contracts/Effect.kt, commonMain/kotlin/coroutines/ContinuationInterceptor.kt, commonMain/kotlin/coroutines/CoroutineContext.kt, commonMain/kotlin/coroutines/CoroutinesH.kt, commonMain/kotlin/coroutines/CoroutinesIntrinsicsH.kt, commonMain/kotlin/experimental/bitwiseOperations.kt, commonMain/kotlin/experimental/inferenceMarker.kt, commonMain/kotlin/internal/Annotations.kt, commonMain/kotlin/internal/progressionUtil.kt, commonMain/kotlin/properties/Delegates.kt, commonMain/kotlin/properties/ObservableProperty.kt, commonMain/kotlin/random/XorWowRandom.kt, commonMain/kotlin/ranges/Ranges.kt, commonMain/kotlin/reflect/KCallable.kt, commonMain/kotlin/reflect/KFunction.kt, commonMain/kotlin/reflect/KProperty.kt, commonMain/kotlin/text/StringNumberConversions.kt, commonMain/kotlin/text/Typography.kt, commonMain/kotlin/text/regex/MatchResult.kt, commonMain/kotlin/text/regex/RegexExtensions.kt, commonMain/kotlin/util/HashCode.kt, commonMain/kotlin/util/Lateinit.kt, commonMain/kotlin/util/Lazy.kt, commonMain/kotlin/util/Preconditions.kt, commonMain/kotlin/util/Result.kt, commonMain/kotlin/util/Standard.kt, commonMain/kotlin/util/Tuples.kt, commonMain/kotlin/annotations/Unsigned.kt, jvmMain/kotlin/collections/ArraysJVM.kt, jvmMain/kotlin/collections/ArraysUtilJVM.java, jvmMain/kotlin/collections/GroupingJVM.kt, jvmMain/kotlin/collections/IteratorsJVM.kt, jvmMain/kotlin/collections/SequencesJVM.kt, jvmMain/kotlin/collections/TypeAliases.kt, jvmMain/kotlin/concurrent/Thread.kt, jvmMain/kotlin/concurrent/Timer.kt, jvmMain/kotlin/coroutines/SafeContinuationJvm.kt, jvmMain/kotlin/coroutines/intrinsics/IntrinsicsJvm.kt, jvmMain/kotlin/coroutines/jvm/internal/ContinuationImpl.kt, jvmMain/kotlin/coroutines/jvm/internal/CoroutineStackFrame.kt, jvmMain/kotlin/coroutines/jvm/internal/DebugMetadata.kt, jvmMain/kotlin/coroutines/jvm/internal/DebugProbes.kt, jvmMain/kotlin/coroutines/jvm/internal/RunSuspend.kt, jvmMain/kotlin/coroutines/jvm/internal/boxing.kt, jvmMain/kotlin/io/Closeable.kt, jvmMain/kotlin/io/Console.kt, jvmMain/kotlin/io/Constants.kt, jvmMain/kotlin/io/Exceptions.kt, jvmMain/kotlin/io/FileReadWrite.kt, jvmMain/kotlin/io/IOStreams.kt, jvmMain/kotlin/io/ReadWrite.kt, jvmMain/kotlin/io/Serializable.kt, jvmMain/kotlin/io/files/FilePathComponents.kt, jvmMain/kotlin/io/files/FileTreeWalk.kt, jvmMain/kotlin/jvm/JvmDefault.kt, jvmMain/kotlin/jvm/internal/unsafe/monitor.kt, jvmMain/kotlin/random/PlatformRandom.kt, jvmMain/kotlin/reflect/KCallable.kt, jvmMain/kotlin/reflect/KFunction.kt, jvmMain/kotlin/system/Process.kt, jvmMain/kotlin/text/Charsets.kt, jvmMain/kotlin/text/StringBuilderJVM.kt, jvmMain/kotlin/text/regex/RegexExtensionsJVM.kt, jvmMain/kotlin/util/AssertionsJVM.kt, jvmMain/kotlin/util/BigIntegers.kt, jvmMain/kotlin/util/LazyJVM.kt, jvmMain/kotlin/util/NumbersJVM.kt, jvmMain/kotlin/util/Synchronized.kt, jvmMain/kotlin/KotlinNullPointerException.kt, jvmMain/kotlin/Metadata.kt, jvmMain/kotlin/NoWhenBranchMatchedException.kt, jvmMain/kotlin/TypeAliases.kt, jvmMain/kotlin/TypeCastException.kt, jvmMain/kotlin/UninitializedPropertyAccessException.kt, jvmMain/kotlin/jvm/KotlinReflectionNotSupportedError.kt, jvmMain/kotlin/jvm/PurelyImplements.kt, jvmMain/kotlin/jvm/annotations/JvmFlagAnnotations.kt, jvmMain/kotlin/jvm/annotations/JvmPlatformAnnotations.kt, jvmMain/kotlin/jvm/functions/FunctionN.kt, jvmMain/kotlin/jvm/internal/ArrayIterator.kt, jvmMain/kotlin/jvm/internal/CallableReference.java, jvmMain/kotlin/jvm/internal/ClassBasedDeclarationContainer.kt, jvmMain/kotlin/jvm/internal/ClassReference.kt, jvmMain/kotlin/jvm/internal/CollectionToArray.kt, jvmMain/kotlin/jvm/internal/DefaultConstructorMarker.java, jvmMain/kotlin/jvm/internal/FunctionBase.kt, jvmMain/kotlin/jvm/internal/FunctionImpl.java, jvmMain/kotlin/jvm/internal/FunctionReference.java, jvmMain/kotlin/jvm/internal/FunctionReferenceImpl.java, jvmMain/kotlin/jvm/internal/InlineMarker.java, jvmMain/kotlin/jvm/internal/Intrinsics.java, jvmMain/kotlin/jvm/internal/Lambda.kt, jvmMain/kotlin/jvm/internal/MagicApiIntrinsics.java, jvmMain/kotlin/jvm/internal/MutablePropertyReference.java, jvmMain/kotlin/jvm/internal/MutablePropertyReference0.java, jvmMain/kotlin/jvm/internal/MutablePropertyReference0Impl.java, jvmMain/kotlin/jvm/internal/MutablePropertyReference1.java, jvmMain/kotlin/jvm/internal/MutablePropertyReference1Impl.java, jvmMain/kotlin/jvm/internal/MutablePropertyReference2.java, jvmMain/kotlin/jvm/internal/MutablePropertyReference2Impl.java, jvmMain/kotlin/jvm/internal/PackageReference.kt, jvmMain/kotlin/jvm/internal/PrimitiveCompanionObjects.kt, jvmMain/kotlin/jvm/internal/PrimitiveSpreadBuilders.kt, jvmMain/kotlin/jvm/internal/PropertyReference.java, jvmMain/kotlin/jvm/internal/PropertyReference0.java, jvmMain/kotlin/jvm/internal/PropertyReference0Impl.java, jvmMain/kotlin/jvm/internal/PropertyReference1.java, jvmMain/kotlin/jvm/internal/PropertyReference1Impl.java, jvmMain/kotlin/jvm/internal/PropertyReference2.java, jvmMain/kotlin/jvm/internal/PropertyReference2Impl.java, jvmMain/kotlin/jvm/internal/Ref.java, jvmMain/kotlin/jvm/internal/Reflection.java, jvmMain/kotlin/jvm/internal/ReflectionFactory.java, jvmMain/kotlin/jvm/internal/SpreadBuilder.java, jvmMain/kotlin/jvm/internal/TypeIntrinsics.java, jvmMain/kotlin/jvm/internal/localVariableReferences.kt, jvmMain/kotlin/jvm/internal/markers/KMarkers.kt, jvmMain/kotlin/text/TypeAliases.kt, jvmMain/kotlin/Coroutines.kt, jvmMain/jdk8/kotlin/random/jdk8/PlatformThreadLocalRandom.kt
+/*
+ * Copyright 2010-2018 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
+ */
+
+Source headers: commonMain/kotlin/JvmAnnotationsH.kt, commonMain/kotlin/CharCode.kt, commonMain/kotlin/annotations/NativeAnnotations.kt, commonMain/kotlin/comparisons/compareTo.kt, commonMain/kotlin/random/Random.kt, commonMain/kotlin/random/URandom.kt, commonMain/kotlin/text/Char.kt, commonMain/kotlin/text/Strings.kt, commonMain/kotlin/time/Duration.kt, commonMain/kotlin/time/DurationUnit.kt, commonMain/kotlin/UMath.kt, commonMain/kotlin/UNumbers.kt, commonMain/kotlin/UProgressionUtil.kt, commonMain/kotlin/UStrings.kt, jvmMain/kotlin/CharCodeJVM.kt, jvmMain/kotlin/collections/builders/ListBuilder.kt, jvmMain/kotlin/collections/builders/MapBuilder.kt, jvmMain/kotlin/collections/builders/SetBuilder.kt, jvmMain/kotlin/text/CharJVM.kt, jvmMain/kotlin/text/StringsJVM.kt, jvmMain/kotlin/text/regex/Regex.kt, jvmMain/kotlin/time/DurationJvm.kt, jvmMain/kotlin/time/DurationUnitJvm.kt, jvmMain/kotlin/jvm/internal/RepeatableContainer.java, jvmMain/kotlin/jvm/internal/SerializedIr.kt, jvmMain/jdk7/kotlin/io/path/PathReadWrite.kt, jvmMain/jdk7/kotlin/io/path/PathTreeWalk.kt, jvmMain/jdk7/kotlin/io/path/PathUtils.kt, jvmMain/jdk8/kotlin/annotations/JvmRepeatable.kt, jvmMain/jdk8/kotlin/time/DurationConversions.kt
+/*
+ * Copyright 2010-2021 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
+ */
+
+Source headers: commonMain/kotlin/MathH.kt, commonMain/kotlin/AutoCloseable.kt, commonMain/kotlin/annotations/NativeConcurrentAnnotations.kt, commonMain/kotlin/annotations/OptIn.kt, commonMain/kotlin/comparisons/Comparisons.kt, commonMain/kotlin/concurrent/Volatile.kt, commonMain/kotlin/experimental/ExperimentalObjCName.kt, commonMain/kotlin/experimental/ExperimentalObjCRefinement.kt, commonMain/kotlin/io/encoding/Base64.kt, commonMain/kotlin/time/TimeSource.kt, commonMain/kotlin/time/longSaturatedMath.kt, jvmMain/kotlin/concurrent/Volatile.kt, jvmMain/kotlin/enums/EnumEntriesSerializationProxy.kt, jvmMain/kotlin/io/encoding/Base64IOStream.kt, jvmMain/kotlin/text/regex/RegexExtensions.kt, jvmMain/kotlin/time/MonoTimeSource.kt, jvmMain/kotlin/util/MathJVM.kt, jvmMain/kotlin/jvm/JvmClassMapping.kt, jvmMain/kotlin/jvm/internal/SourceDebugExtension.kt, jvmMain/jdk7/kotlin/io/path/CopyActionContext.kt, jvmMain/jdk7/kotlin/io/path/CopyActionResult.kt, jvmMain/jdk7/kotlin/io/path/FileVisitorBuilder.kt, jvmMain/jdk7/kotlin/io/path/OnErrorResult.kt, jvmMain/jdk7/kotlin/io/path/PathRecursiveFunctions.kt, jvmMain/jdk7/kotlin/io/path/PathWalkOption.kt, jvmMain/jdk8/kotlin/jvm/optionals/Optionals.kt
+/*
+ * Copyright 2010-2022 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
+ */
+
+Source headers: commonMain/kotlin/TextH.kt, commonMain/kotlin/Annotation.kt, commonMain/kotlin/Annotations.kt, commonMain/kotlin/Any.kt, commonMain/kotlin/Array.kt, commonMain/kotlin/ArrayIntrinsics.kt, commonMain/kotlin/Arrays.kt, commonMain/kotlin/Boolean.kt, commonMain/kotlin/Char.kt, commonMain/kotlin/CharSequence.kt, commonMain/kotlin/Collections.kt, commonMain/kotlin/Comparable.kt, commonMain/kotlin/Enum.kt, commonMain/kotlin/Function.kt, commonMain/kotlin/Iterator.kt, commonMain/kotlin/Library.kt, commonMain/kotlin/Nothing.kt, commonMain/kotlin/Number.kt, commonMain/kotlin/Primitives.kt, commonMain/kotlin/String.kt, commonMain/kotlin/Throwable.kt, commonMain/kotlin/Unit.kt, commonMain/kotlin/annotation/Annotations.kt, commonMain/kotlin/annotations/ConsistentCopyVisibility.kt, commonMain/kotlin/collections/PrimitiveIterators.kt, commonMain/kotlin/concurrent/atomics/ExperimentalAtomicApi.kt, commonMain/kotlin/contextParameters/Context.kt, commonMain/kotlin/internal/AnnotationsBuiltin.kt, commonMain/kotlin/ranges/PrimitiveRanges.kt, commonMain/kotlin/ranges/ProgressionIterators.kt, commonMain/kotlin/ranges/Progressions.kt, commonMain/kotlin/time/Clock.kt, commonMain/kotlin/time/Instant.kt, commonMain/kotlin/time/TimeSources.kt, commonMain/kotlin/time/measureTime.kt, commonMain/kotlin/util/FloorDivMod.kt, commonMain/kotlin/util/Suspend.kt, commonMain/kotlin/uuid/Uuid.kt, commonMain/kotlin/UByte.kt, commonMain/kotlin/UByteArray.kt, commonMain/kotlin/UInt.kt, commonMain/kotlin/UIntArray.kt, commonMain/kotlin/UIntRange.kt, commonMain/kotlin/ULong.kt, commonMain/kotlin/ULongArray.kt, commonMain/kotlin/ULongRange.kt, commonMain/kotlin/UShort.kt, commonMain/kotlin/UShortArray.kt, jvmMain/kotlin/ArrayIntrinsics.kt, jvmMain/kotlin/AutoCloseableJVM.kt, jvmMain/kotlin/Unit.kt, jvmMain/kotlin/concurrent/atomics/AtomicArrays.jvm.kt, jvmMain/kotlin/concurrent/atomics/Atomics.jvm.kt, jvmMain/kotlin/concurrent/internal/AtomicIntrinsics.kt, jvmMain/kotlin/coroutines/jvm/internal/Spilling.kt, jvmMain/kotlin/system/Timing.kt, jvmMain/kotlin/text/StringNumberConversionsJVM.kt, jvmMain/kotlin/time/InstantJvm.kt, jvmMain/kotlin/uuid/UuidJVM.kt, jvmMain/kotlin/jvm/functions/Functions.kt, jvmMain/kotlin/jvm/internal/ArrayIterators.kt, jvmMain/kotlin/Annotation.kt, jvmMain/kotlin/Any.kt, jvmMain/kotlin/Array.kt, jvmMain/kotlin/Arrays.kt, jvmMain/kotlin/Boolean.kt, jvmMain/kotlin/Char.kt, jvmMain/kotlin/CharSequence.kt, jvmMain/kotlin/Collections.kt, jvmMain/kotlin/Comparable.kt, jvmMain/kotlin/Enum.kt, jvmMain/kotlin/Iterator.kt, jvmMain/kotlin/Library.kt, jvmMain/kotlin/Nothing.kt, jvmMain/kotlin/Number.kt, jvmMain/kotlin/Primitives.kt, jvmMain/kotlin/String.kt, jvmMain/kotlin/Throwable.kt, jvmMain/jdk8/kotlin/time/InstantConversions.kt
+/*
+ * Copyright 2010-2024 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
+ */
+
+Source headers: commonMain/kotlin/collections/AbstractList.kt
+/*
+ * Based on GWT AbstractList
+ * Copyright 2007 Google Inc.
+*/
+
+Source headers: commonMain/kotlin/collections/AbstractMap.kt
+/*
+ * Based on GWT AbstractMap
+ * Copyright 2007 Google Inc.
+ */
+
+Source headers: commonMain/kotlin/collections/ArrayDeque.kt, commonMain/kotlin/collections/UArraySorting.kt, commonMain/kotlin/ranges/Range.kt, commonMain/kotlin/reflect/KClasses.kt, commonMain/kotlin/reflect/KClassifier.kt, commonMain/kotlin/reflect/KTypeParameter.kt, commonMain/kotlin/reflect/KVariance.kt, commonMain/kotlin/reflect/typeOf.kt, commonMain/kotlin/text/Appendable.kt, commonMain/kotlin/text/CharacterCodingException.kt, commonMain/kotlin/time/ExperimentalTime.kt, commonMain/kotlin/util/Numbers.kt, jvmMain/kotlin/reflect/KAnnotatedElement.kt, jvmMain/kotlin/reflect/KClass.kt, jvmMain/kotlin/reflect/KClassesImpl.kt, jvmMain/kotlin/reflect/KProperty.kt, jvmMain/kotlin/reflect/KType.kt, jvmMain/kotlin/reflect/TypesJVM.kt, jvmMain/kotlin/jvm/internal/KTypeBase.kt, jvmMain/kotlin/jvm/internal/TypeReference.kt
+/*
+ * Copyright 2010-2019 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
+ */
+
+Source headers: commonMain/kotlin/experimental/ExperimentalNativeApi.kt
+/*
+ * Copyright 2010-2018 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license
+ * that can be found in the LICENSE file.
+ */
+
+Source headers: commonMain/kotlin/time/Instant.kt
+/*
+ * Based on the ThreeTenBp project.
+ * Copyright (c) 2007-present, Stephen Colebourne & Michael Nascimento Santos
+ */
+
+Source headers: jvmMain/kotlin/reflect/KDeclarationContainer.kt, jvmMain/kotlin/reflect/KParameter.kt
+/*
+ * Copyright 2010-2015 JetBrains s.r.o.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+Source headers: jvmMain/kotlin/reflect/KVisibility.kt
+/*
+ * Copyright 2010-2016 JetBrains s.r.o.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+Source headers: jvmMain/jdk8/kotlin/collections/Collections.kt, jvmMain/jdk8/kotlin/internal/jdk8/JDK8PlatformImplementations.kt, jvmMain/jdk8/kotlin/streams/Streams.kt
+/*
+ * Copyright 2010-2017 JetBrains s.r.o.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
