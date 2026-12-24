@@ -21,16 +21,13 @@ final class SogouClipboard {
 
     SogouClipboard(XposedModule module, ClassLoader loader, BooleanSupplier capture,
                    Consumer<String> committed) throws ReflectiveOperationException {
-        Class<?> repository = loader.loadClass("com.sogou.clipboard.repository.utils.j");
-        callbackType = loader.loadClass("com.sogou.clipboard.api.a");
-        Class<?> panel = loader.loadClass("com.sogou.clipboard.viewmodel.ClipboardViewModel");
-        getRepository = repository.getDeclaredMethod("y");
-        insert = repository.getDeclaredMethod("z", String.class, callbackType);
-        panelCallback = panel.getDeclaredField("e");
-        panelCallback.setAccessible(true);
-        Method enter = panel.getDeclaredMethod("v");
-        Method exit = panel.getDeclaredMethod("x");
-        verifyContract(repository, loader, enter, exit);
+        Contract contract = verifyContract(loader);
+        callbackType = contract.callbackType();
+        getRepository = contract.getRepository();
+        insert = contract.insert();
+        panelCallback = contract.panelCallback();
+        Method enter = contract.enter();
+        Method exit = contract.exit();
         module.hook(insert).setId("sogou_clipboard_entries")
                 .setExceptionMode(XposedModule.ExceptionMode.PROTECTIVE).intercept(chain -> {
                     String text = (String) chain.getArg(0);
@@ -52,21 +49,50 @@ final class SogouClipboard {
                 });
     }
 
-    private void verifyContract(Class<?> repository, ClassLoader loader, Method enter, Method exit)
-            throws ReflectiveOperationException {
-        Class<?> item = loader.loadClass("com.sogou.clipboard.api.bean.a");
-        Method completion = callbackType.getDeclaredMethod("b", item);
-        if (!callbackType.isInterface() || !callbackType.isAssignableFrom(panelCallback.getType())
-                || Modifier.isStatic(panelCallback.getModifiers())
-                || !Modifier.isStatic(getRepository.getModifiers())
-                || getRepository.getReturnType() != repository) {
-            throw new NoSuchMethodException("incompatible Sogou clipboard repository");
-        }
-        for (Method method : new Method[]{insert, completion, enter, exit}) {
-            if (Modifier.isStatic(method.getModifiers()) || method.getReturnType() != void.class) {
-                throw new NoSuchMethodException("incompatible Sogou clipboard method");
+    private record Contract(Class<?> callbackType, Method getRepository, Method insert,
+                            Field panelCallback, Method enter, Method exit) {}
+
+    private static Contract verifyContract(ClassLoader loader) throws ReflectiveOperationException {
+        NoSuchMethodException unavailable = new NoSuchMethodException(
+                "incompatible Sogou clipboard repositories: utils.j, utils.i");
+        // Both names are confirmed layouts, not a heuristic scan of obfuscated classes.
+        for (String name : new String[]{"com.sogou.clipboard.repository.utils.j",
+                "com.sogou.clipboard.repository.utils.i"}) {
+            try {
+                Class<?> repository = loader.loadClass(name);
+                Class<?> callbackType = loader.loadClass("com.sogou.clipboard.api.a");
+                Class<?> panel = loader.loadClass("com.sogou.clipboard.viewmodel.ClipboardViewModel");
+                Method getRepository = repository.getDeclaredMethod("y");
+                Method insert = repository.getDeclaredMethod("z", String.class, callbackType);
+                Field panelCallback = panel.getDeclaredField("e");
+                Method enter = panel.getDeclaredMethod("v");
+                Method exit = panel.getDeclaredMethod("x");
+                Class<?> item = loader.loadClass("com.sogou.clipboard.api.bean.a");
+                Method failure = callbackType.getDeclaredMethod("a", int.class);
+                Method completion = callbackType.getDeclaredMethod("b", item);
+                Method listing = callbackType.getDeclaredMethod("c", int.class, java.util.List.class);
+                if (!callbackType.isInterface() || !callbackType.isAssignableFrom(panelCallback.getType())
+                        || Modifier.isStatic(panelCallback.getModifiers())
+                        || !Modifier.isStatic(getRepository.getModifiers())
+                        || getRepository.getReturnType() != repository) {
+                    throw new NoSuchMethodException("incompatible Sogou clipboard repository: " + name);
+                }
+                for (Method method : new Method[]{insert, failure, completion, listing, enter, exit}) {
+                    if (Modifier.isStatic(method.getModifiers()) || method.getReturnType() != void.class) {
+                        throw new NoSuchMethodException("incompatible Sogou clipboard method: " + method);
+                    }
+                }
+                panelCallback.setAccessible(true);
+                return new Contract(callbackType, getRepository, insert, panelCallback, enter, exit);
+            } catch (ReflectiveOperationException error) {
+                unavailable.addSuppressed(error);
             }
         }
+        throw unavailable;
+    }
+
+    String repositoryClassName() {
+        return getRepository.getDeclaringClass().getName();
     }
 
     void put(String text, Consumer<Boolean> completion) throws ReflectiveOperationException {

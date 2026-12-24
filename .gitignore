@@ -18,3 +18,9 @@ captures/
 *.jks
 *.keystore
 keystore.properties
+
+# 本地索引、测试缓存和设备排障记录
+.codegraph/
+__pycache__/
+*.py[cod]
+docs/HANDOFF-sync.md

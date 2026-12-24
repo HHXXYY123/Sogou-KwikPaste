@@ -71,6 +71,7 @@ public final class ModuleEntry extends XposedModule {
         private Handler handler;
         private final Handler main = new Handler(Looper.getMainLooper());
         private SogouClipboard sogou;
+        private SogouCandidate candidate;
         private final SyncRecovery link = new SyncRecovery();
         private final InboundReceipt inbound = new InboundReceipt();
         private final Runnable ticker = this::tick;
@@ -100,6 +101,14 @@ public final class ModuleEntry extends XposedModule {
             } catch (Exception | LinkageError failure) {
                 log(Log.WARN, TAG, "Sogou clipboard adapter unavailable: " + failure.getClass().getSimpleName());
             }
+            try {
+                candidate = new SogouCandidate(ModuleEntry.this, loader, task -> main.post(task),
+                        System::currentTimeMillis, () -> sharing() && sogouMode(),
+                        message -> log(Log.WARN, TAG, message));
+                log(Log.INFO, TAG, "Sogou candidate hooks ready");
+            } catch (Exception | LinkageError failure) {
+                log(Log.WARN, TAG, "Sogou candidate unavailable: " + failure.getClass().getSimpleName());
+            }
             handler.post(() -> {
                 observeRecoveryEvents();
                 schedule(0);
@@ -120,6 +129,7 @@ public final class ModuleEntry extends XposedModule {
             paused = true;
             link.pause();
             pendingText = null;
+            if (candidate != null) candidate.discard();
             inbound.reopened();
             lastSent = null;
         }
@@ -298,7 +308,13 @@ public final class ModuleEntry extends XposedModule {
         private void finishWrite(long attempt, boolean success) {
             if (!success) inbound.failed(attempt, SystemClock.elapsedRealtime());
             else if (inbound.committed(attempt)) {
+                String committedText = pendingText;
                 pendingText = null;
+                try {
+                    if (candidate != null && sogouMode()) candidate.committed(committedText);
+                } catch (Exception | LinkageError failure) {
+                    log(Log.WARN, TAG, "Sogou candidate unavailable: " + failure.getClass().getSimpleName());
+                }
                 Log.d(TAG, "remote clipboard committed inside IME");
                 schedule(0);
             }
