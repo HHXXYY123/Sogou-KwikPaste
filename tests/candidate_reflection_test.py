@@ -16,6 +16,12 @@ class CandidateTest(unittest.TestCase):
         self.assertLess(startup.index('Sogou clipboard adapter unavailable'), startup.index('new SogouCandidate'))
 
     def test_actual_helper(self):
+        self.run_layout('a', 'b9')
+
+    def test_20_23_2(self):
+        self.run_layout('b', 'c9')
+
+    def run_layout(self, factory, notify):
         self.assertTrue((PRODUCTION / 'SogouCandidate.java').exists(), 'optional candidate bridge missing')
         sources = {
           'io/github/libxposed/api/XposedModule.java': STUB,
@@ -53,6 +59,16 @@ public class CandidateFixture { public static void main(String[] args) throws Th
  if(com.sogou.clipboard.candidate.b.shown.contains("disabled"))throw new AssertionError("gate retained");
  System.out.println("PASS latest/bind-once/native-cancel/gate/clock/main-dispatch"); }}'''
         }
+        factory_path = 'com/caverock/androidsvg/c.java'
+        sources = {name: text.replace('b9', notify) for name, text in sources.items()}
+        if factory == 'b':
+            # 2682 reuses both old names for unrelated signatures.
+            sources[factory_path] = sources[factory_path].replace('api.d a()', 'api.d b()').replace(
+                'class c {', 'class c {public static void a(int x, boolean y){}')
+            for name, getter in [('api/d.java', 'String b9();'),
+                                 ('candidate/b.java', 'public String b9(){throw new AssertionError();}')]:
+                key = 'com/sogou/clipboard/' + name
+                sources[key] = sources[key].replace('{', '{' + getter, 1)
         with tempfile.TemporaryDirectory(prefix='candidate-', dir=os.environ.get('TMPDIR')) as directory:
             base=Path(directory); paths=[]
             for name, text in sources.items():
@@ -62,8 +78,11 @@ public class CandidateFixture { public static void main(String[] args) throws Th
             self.assertEqual(r.returncode,0,r.stdout+r.stderr)
             r=subprocess.run([JAVA,'-cp',str(base/'classes'),'local.kwikpaste.sogou.CandidateFixture'],capture_output=True,text=True)
             self.assertEqual(r.returncode,0,r.stdout+r.stderr); print(r.stdout.strip())
-            contract_path=base/'com/caverock/androidsvg/c.java'
-            contract_path.write_text(sources['com/caverock/androidsvg/c.java'].replace('static com.sogou.clipboard.api.d a()', 'static Object a()'),encoding='utf-8')
+            contract_path=base/factory_path
+            invalid = sources[factory_path].replace('static com.sogou.clipboard.api.d ', 'static Object ')
+            if factory == 'b':
+                invalid = sources[factory_path].replace('class c {', 'class c {public static com.sogou.clipboard.api.d other(){return null;}')
+            contract_path.write_text(invalid,encoding='utf-8')
             r=subprocess.run([JAVAC,'--release','17','-d',str(base/'classes'),*paths],capture_output=True,text=True)
             self.assertEqual(r.returncode,0,r.stdout+r.stderr)
             r=subprocess.run([JAVA,'-cp',str(base/'classes'),'local.kwikpaste.sogou.CandidateFixture','reject'],capture_output=True,text=True)

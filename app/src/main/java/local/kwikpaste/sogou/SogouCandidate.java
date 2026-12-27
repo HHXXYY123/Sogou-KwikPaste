@@ -33,19 +33,19 @@ final class SogouCandidate {
         Class<?> implementation = loader.loadClass("com.sogou.clipboard.candidate.b");
         singleton = controller.getDeclaredMethod("h");
         timestamp = controller.getDeclaredMethod("u", long.class);
-        factory = loader.loadClass("com.caverock.androidsvg.c").getDeclaredMethod("a");
-        notify = api.getDeclaredMethod("b9", int.class, int.class, String.class);
+        // 2680: a()/b9(...); 2682: b()/c9(...). Both old names were reused.
+        factory = uniqueMethod(loader.loadClass("com.caverock.androidsvg.c"), true, api);
+        notify = uniqueMethod(api, false, void.class, int.class, int.class, String.class);
         Method binding = controller.getDeclaredMethod("a", view);
-        Method nativeNotify = implementation.getDeclaredMethod("b9", int.class, int.class, String.class);
+        Method nativeNotify = implementation.getDeclaredMethod(notify.getName(), notify.getParameterTypes());
         bound = controller.getDeclaredField("b");
         require(api.isInterface() && viewApi.isInterface() && api.isAssignableFrom(implementation));
         require(viewApi.isAssignableFrom(view));
         check(singleton, true, controller);
         check(timestamp, false, void.class);
-        check(factory, true, api);
-        check(notify, false, void.class);
         check(binding, false, void.class);
         check(nativeNotify, false, void.class);
+        require(Modifier.isPublic(nativeNotify.getModifiers()) && !Modifier.isAbstract(nativeNotify.getModifiers()));
         require(!Modifier.isStatic(bound.getModifiers()) && bound.getType() == viewApi);
         singleton.setAccessible(true);
         timestamp.setAccessible(true);
@@ -97,6 +97,21 @@ final class SogouCandidate {
     private void failed(Throwable failure) {
         pending = null;
         log.accept("Sogou candidate notification failed: " + failure.getClass().getSimpleName());
+    }
+
+    private static Method uniqueMethod(Class<?> owner, boolean isStatic, Class<?> result,
+                                       Class<?>... parameters) throws NoSuchMethodException {
+        Method match = null;
+        for (Method method : owner.getDeclaredMethods()) {
+            int flags = method.getModifiers();
+            if (!Modifier.isPublic(flags) || Modifier.isStatic(flags) != isStatic
+                    || method.getReturnType() != result
+                    || !java.util.Arrays.equals(method.getParameterTypes(), parameters)) continue;
+            require(match == null); // Ambiguous: leave native suggestions untouched.
+            match = method;
+        }
+        if (match == null) throw new NoSuchMethodException(owner.getName());
+        return match;
     }
 
     private static void check(Method method, boolean isStatic, Class<?> result)
