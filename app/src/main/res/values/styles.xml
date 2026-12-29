@@ -3,5 +3,5 @@
         <item name="android:colorAccent">#17635A</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
-    <string name="description">通过快贴的微信输入法扩展同步纯文本剪贴板</string>
+    <string name="description">通过快贴的微信输入法扩展同步文字和图片</string>
 </resources>

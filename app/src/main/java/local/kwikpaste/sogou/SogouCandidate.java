@@ -17,7 +17,9 @@ final class SogouCandidate {
     private final BooleanSupplier gate;
     private final Consumer<String> log;
     // Accessed exclusively through the main-thread dispatcher.
-    private String pending;
+    @FunctionalInterface interface ImageAction { boolean show() throws ReflectiveOperationException; }
+    private record Pending(String text, ImageAction image, long createdAt) {}
+    private Pending pending;
 
     SogouCandidate(XposedModule module, ClassLoader loader, Consumer<Runnable> dispatch,
                    LongSupplier clock, BooleanSupplier gate, Consumer<String> log)
@@ -34,7 +36,7 @@ final class SogouCandidate {
         singleton = controller.getDeclaredMethod("h");
         timestamp = controller.getDeclaredMethod("u", long.class);
         // 2680: a()/b9(...); 2682: b()/c9(...). Both old names were reused.
-        factory = uniqueMethod(loader.loadClass("com.caverock.androidsvg.c"), true, api);
+        factory = findFactory(loader, api);
         notify = uniqueMethod(api, false, void.class, int.class, int.class, String.class);
         Method binding = controller.getDeclaredMethod("a", view);
         Method nativeNotify = implementation.getDeclaredMethod(notify.getName(), notify.getParameterTypes());
@@ -67,11 +69,19 @@ final class SogouCandidate {
                 });
     }
 
-    void committed(String text) {
+    void committed(String text) { enqueue(new Pending(text, null, clock.getAsLong())); }
+
+    void image(ImageAction action) { enqueue(new Pending(null, action, clock.getAsLong())); }
+
+    void discardImage() {
+        dispatch.accept(() -> { if (pending != null && pending.image() != null) pending = null; });
+    }
+
+    private void enqueue(Pending item) {
         dispatch.accept(() -> {
             try {
                 if (!gate.getAsBoolean()) { pending = null; return; }
-                pending = text;
+                pending = item;
                 replay();
             } catch (Exception | LinkageError failure) { failed(failure); }
         });
@@ -85,18 +95,42 @@ final class SogouCandidate {
             if (pending == null) return;
             Object controller = singleton.invoke(null);
             if (bound.get(controller) == null) return;
-            String text = pending;
+            Pending item = pending;
             pending = null; // Consume before notifying: rebinds and our own hook cannot resurrect it.
+            if (item.image() != null) {
+                long age = clock.getAsLong() - item.createdAt();
+                if (age >= 0 && age < 120_000 && !item.image().show())
+                    log.accept("Sogou local image declined");
+                return;
+            }
             Object service = factory.invoke(null);
             if (service == null) throw new IllegalStateException();
             timestamp.invoke(controller, clock.getAsLong());
-            notify.invoke(service, 1, 4, text);
+            notify.invoke(service, 1, 4, item.text());
         } catch (Exception | LinkageError failure) { failed(failure); }
     }
 
     private void failed(Throwable failure) {
         pending = null;
         log.accept("Sogou candidate notification failed: " + failure.getClass().getSimpleName());
+    }
+
+    // 2683 moved the singleton accessor to another generated class.
+    private static Method findFactory(ClassLoader loader, Class<?> api) throws NoSuchMethodException {
+        Method found = null;
+        for (String owner : new String[]{"com.caverock.androidsvg.c", "com.bumptech.glide.load.engine.g"}) {
+            Class<?> type;
+            try { type = loader.loadClass(owner); }
+            catch (ClassNotFoundException absent) { continue; }
+            for (Method method : type.getDeclaredMethods()) {
+                if (method.getReturnType() != api || method.getParameterCount() != 0
+                        || !Modifier.isStatic(method.getModifiers()) || !Modifier.isPublic(method.getModifiers())) continue;
+                require(found == null);
+                found = method;
+            }
+        }
+        if (found == null) throw new NoSuchMethodException("clipboard factory");
+        return found;
     }
 
     private static Method uniqueMethod(Class<?> owner, boolean isStatic, Class<?> result,

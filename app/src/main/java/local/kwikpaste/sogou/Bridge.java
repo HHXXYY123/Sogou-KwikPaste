@@ -68,6 +68,22 @@ final class Bridge implements XposedServiceHelper.OnServiceListener {
         return prefs != null && SyncConfig.SOGOU.equals(prefs.getString(SyncConfig.MODE, SyncConfig.SYSTEM));
     }
 
+    boolean images() {
+        SharedPreferences prefs = remote;
+        return prefs != null && prefs.getBoolean(SyncConfig.IMAGES, false);
+    }
+
+    void setImages(boolean enabled) {
+        SharedPreferences prefs = remote;
+        if (prefs == null || !paired()) return;
+        try {
+            syncError = prefs.edit().putBoolean(SyncConfig.IMAGES, enabled).commit()
+                    ? null : "图片同步开关保存失败";
+        } catch (RuntimeException failure) {
+            syncError = "图片同步开关保存失败";
+        }
+    }
+
     void setSogouClipboard(boolean enabled) {
         SharedPreferences prefs = remote;
         if (prefs == null) return;

@@ -7,8 +7,8 @@ android {
         applicationId = "local.kwikpaste.sogou"
         minSdk = 26
         targetSdk = 37
-        versionCode = 10
-        versionName = "0.2.6"
+        versionCode = 13
+        versionName = "0.3.2"
     }
     buildTypes {
         getByName("release") {

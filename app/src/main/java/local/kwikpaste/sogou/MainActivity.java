@@ -26,7 +26,7 @@ public final class MainActivity extends Activity {
     private Button refresh;
     private Button confirm;
     private Button cancel;
-    private Switch sharing;
+    private Switch sharing, images;
     private Switch sogouMode;
     private boolean sogouSupported;
     private boolean rendering;
@@ -55,7 +55,7 @@ public final class MainActivity extends Activity {
         TextView title = text("搜狗 · 快贴同步", 28);
         title.setTypeface(null, Typeface.BOLD);
         page.addView(title);
-        addText(page, "在手机上配对电脑的快贴，再同步新复制的文本。", 15, 8);
+        addText(page, "配对电脑快贴，同步新复制的文字和图片。", 15, 8);
 
         LinearLayout pairing = card(page);
         connection = addText(pairing, "", 19, 0);
@@ -70,7 +70,7 @@ public final class MainActivity extends Activity {
 
         LinearLayout controls = card(page);
         sharing = new Switch(this);
-        sharing.setText("双向同步纯文本");
+        sharing.setText("启用双向同步");
         sharing.setTextSize(17);
         sharing.setMinHeight(dp(52));
         controls.addView(sharing);
@@ -80,6 +80,18 @@ public final class MainActivity extends Activity {
                 render();
             }
         });
+        images = new Switch(this);
+        images.setText("双向同步图片");
+        images.setTextSize(17);
+        images.setMinHeight(dp(52));
+        controls.addView(images);
+        images.setOnCheckedChangeListener((view, checked) -> {
+            if (!rendering) {
+                bridge.setImages(checked);
+                render();
+            }
+        });
+        addText(controls, "默认只同步文字。开启后，新复制的单张 PNG、JPEG 也会通过微信输入法服务传输。", 14, 4);
         sogouMode = new Switch(this);
         sogouMode.setTextSize(17);
         sogouMode.setMinHeight(dp(52));
@@ -95,7 +107,7 @@ public final class MainActivity extends Activity {
                 render();
             }
         });
-        addText(controls, "文本经过微信输入法同步服务。请在 LSPosed 中启用本模块并勾选搜狗输入法。", 14, 6);
+        addText(controls, "搜狗模式下，点键盘上的「复制的图片」打开搜狗原生预览。可用操作取决于当前应用。系统模式下直接同步到系统剪贴板。", 14, 6);
         render();
     }
 
@@ -134,6 +146,8 @@ public final class MainActivity extends Activity {
         for (Button b : new Button[]{pair, confirm, cancel, refresh}) b.setEnabled(!busy);
         sharing.setEnabled(paired && !busy && bridge.configurable());
         sharing.setChecked(bridge.enabled());
+        images.setChecked(bridge.images());
+        images.setEnabled(sharing.isEnabled() && sharing.isChecked());
         boolean nativeClipboard = bridge.usesSogouClipboard();
         sogouMode.setChecked(nativeClipboard);
         sogouMode.setEnabled(bridge.configurable() && (sogouSupported || nativeClipboard));

@@ -76,6 +76,11 @@ public final class ModuleEntry extends XposedModule {
         private final InboundReceipt inbound = new InboundReceipt();
         private final Runnable ticker = this::tick;
         private String pendingText;
+        private ImageCandidate imageCandidate;
+        private ImageFiles images;
+        private ImageFiles.Picture pendingImage;
+        private long lastPrune;
+        private int imageAttempts;
         private boolean listening;
         private boolean paused = true;
         private boolean adapterWarning;
@@ -109,6 +114,14 @@ public final class ModuleEntry extends XposedModule {
             } catch (Exception | LinkageError failure) {
                 log(Log.WARN, TAG, "Sogou candidate unavailable: " + failure.getClass().getSimpleName());
             }
+            try {
+                if (candidate != null) {
+                    imageCandidate = new ImageCandidate(loader);
+                    log(Log.INFO, TAG, "Sogou native image adapter ready v0.3.2");
+                }
+            } catch (Exception | LinkageError failure) {
+                log(Log.WARN, TAG, "image candidate unavailable: " + failure.getClass().getSimpleName());
+            }
             handler.post(() -> {
                 observeRecoveryEvents();
                 schedule(0);
@@ -129,6 +142,7 @@ public final class ModuleEntry extends XposedModule {
             paused = true;
             link.pause();
             pendingText = null;
+            pendingImage = null;
             if (candidate != null) candidate.discard();
             inbound.reopened();
             lastSent = null;
@@ -185,19 +199,31 @@ public final class ModuleEntry extends XposedModule {
                     .getString(SyncConfig.MODE, SyncConfig.SYSTEM));
         }
 
+        private boolean imagesEnabled() {
+            return getRemotePreferences(SyncConfig.GROUP).getBoolean(SyncConfig.IMAGES, false);
+        }
+
         private boolean captureSogou() {
             if (sogou == null || clipboard == null || !sharing() || !sogouMode()) return false;
             ClipDescription clip = clipboard.getPrimaryClipDescription();
+            if (clip != null && clip.hasMimeType("image/*")) return false;
             PersistableBundle flags = clip == null ? null : clip.getExtras();
             return flags == null || (!flags.getBoolean(REMOTE) && !flags.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE));
         }
 
         private void tick() {
             try {
+                long now = SystemClock.elapsedRealtime();
+                if (images == null && unlocked()) images = new ImageFiles(context);
+                if (images != null && (lastPrune == 0 || now - lastPrune >= 60000)) {
+                    images.prune();
+                    lastPrune = now;
+                }
                 if (!sharing()) {
                     if (!paused) pause();
                     return;
                 }
+                if (candidate != null && (!imagesEnabled() || !sogouMode())) candidate.discardImage();
                 if (paused) {
                     paused = false;
                     link.wake();
@@ -225,9 +251,25 @@ public final class ModuleEntry extends XposedModule {
                     String receipt = response.optString("receipt", null);
                     String text = response.optString("text", null);
                     if (receipt == null) return;
-                    if (!ClipboardRules.eligible(text, false, false)) throw new IOException("invalid clipboard response");
-                    if (inbound.received(receipt)) pendingText = text;
-                    else acknowledge();
+                    if (!inbound.received(receipt)) { acknowledge(); return; }
+                    if (response.has("image")) {
+                        if (!sharing()) { pause(); return; }
+                        if (!imagesEnabled() || (sogouMode() && imageCandidate == null)) {
+                            skipImage();
+                            return;
+                        }
+                        try {
+                            pendingImage = images.incoming(directory, response.getString("image"));
+                            imageAttempts = 0;
+                        } catch (Exception | LinkageError error) {
+                            log(Log.WARN, TAG, "image unavailable: " + error.getClass().getSimpleName());
+                            skipImage();
+                            return;
+                        }
+                    } else {
+                        if (!ClipboardRules.eligible(text, false, false)) throw new IOException("invalid clipboard response");
+                        pendingText = text;
+                    }
                 }
                 if (!sharing()) { pause(); return; }
                 if (inbound.due(SystemClock.elapsedRealtime())) deliver();
@@ -244,17 +286,31 @@ public final class ModuleEntry extends XposedModule {
             transport.request("ack", "receipt", receipt);
             inbound.acknowledged();
             pendingText = null;
+            pendingImage = null;
         }
 
         private void onCopy() {
             try {
-                if (!sharing() || sogouMode()) return;
+                if (!sharing()) return;
+                if (sogouMode() && !imagesEnabled()) return;
                 ClipData data = clipboard.getPrimaryClip();
                 if (data == null || data.getItemCount() != 1) return;
                 ClipDescription description = data.getDescription();
-                if (!description.hasMimeType("text/plain")) return;
                 PersistableBundle flags = description.getExtras();
                 if (flags != null && (flags.getBoolean(REMOTE) || flags.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE))) return;
+                if (candidate != null) candidate.discardImage();
+                if (description.hasMimeType("image/*") || data.getItemAt(0).getUri() != null) {
+                    android.net.Uri uri = data.getItemAt(0).getUri();
+                    if (uri == null || !description.hasMimeType("image/*")
+                            || !ImageRules.eligible(imagesEnabled(), false, false, data.getItemCount(),
+                            uri.getScheme(), uri.getAuthority(), TARGET)) return;
+                    long timestamp = description.getTimestamp();
+                    if (timestamp > 0 && timestamp == lastSystemCopy) return;
+                    lastSystemCopy = timestamp;
+                    sendImage(uri, timestamp);
+                    return;
+                }
+                if (sogouMode() || !description.hasMimeType("text/plain")) return;
                 CharSequence raw = data.getItemAt(0).getText();
                 String text = raw == null ? null : raw.toString();
                 long timestamp = description.getTimestamp();
@@ -263,6 +319,28 @@ public final class ModuleEntry extends XposedModule {
                 send(text, false);
             } catch (Exception | LinkageError failure) {
                 markFailure("send", failure);
+            }
+        }
+
+        private void sendImage(android.net.Uri uri, long timestamp) throws Exception {
+            File staged;
+            try {
+                staged = images.outbound(uri);
+            } catch (Exception failure) {
+                log(Log.WARN, TAG, "local image skipped: " + failure.getClass().getSimpleName());
+                return;
+            }
+            try {
+                link.ready(SystemClock.elapsedRealtime());
+                prepare();
+                if (!sharing() || !imagesEnabled()) return;
+                ClipDescription current = clipboard.getPrimaryClipDescription();
+                if (current == null || current.getTimestamp() != timestamp) return;
+                transport.request("send_image", "path", staged.getPath());
+                markConnected();
+                Log.d(TAG, "image sent");
+            } finally {
+                staged.delete();
             }
         }
 
@@ -283,7 +361,41 @@ public final class ModuleEntry extends XposedModule {
             }
         }
 
+        private void skipImage() {
+            // A disabled or unreadable item must not permanently block subsequent text.
+            inbound.committed(inbound.begin(SystemClock.elapsedRealtime()));
+            pendingImage = null;
+            schedule(0);
+        }
+
         private void deliver() {
+            if (pendingImage != null) {
+                if (!imagesEnabled() || (sogouMode() && imageCandidate == null)) { skipImage(); return; }
+                long now = SystemClock.elapsedRealtime();
+                long attempt = inbound.begin(now);
+                boolean nativeMode = sogouMode();
+                boolean ready = nativeMode;
+                if (!nativeMode) {
+                    try { ready = writeImage(pendingImage, inbound.pending()); }
+                    catch (RuntimeException ignored) { ready = false; }
+                }
+                if (!ready) {
+                    inbound.failed(attempt, now);
+                    if (++imageAttempts >= 3) {
+                        log(Log.WARN, TAG, "image clipboard unavailable");
+                        skipImage();
+                    }
+                } else if (inbound.committed(attempt)) {
+                    if (nativeMode) {
+                        ImageFiles.Picture picture = pendingImage;
+                        candidate.image(() -> !imagesEnabled() || imageCandidate.offer(picture.clip()));
+                    }
+                    pendingImage = null;
+                    Log.d(TAG, "image received");
+                    schedule(0);
+                }
+                return;
+            }
             long attempt = inbound.begin(SystemClock.elapsedRealtime());
             String text = pendingText;
             if (!sogouMode()) {
@@ -324,6 +436,14 @@ public final class ModuleEntry extends XposedModule {
             ClipDescription current = clipboard.getPrimaryClipDescription();
             if (hasReceipt(current, receipt)) return true;
             ClipData data = ClipData.newPlainText("快贴同步", text);
+            return writeClip(data, receipt);
+        }
+
+        private boolean writeImage(ImageFiles.Picture picture, String receipt) {
+            return hasReceipt(clipboard.getPrimaryClipDescription(), receipt) || writeClip(picture.clip(), receipt);
+        }
+
+        private boolean writeClip(ClipData data, String receipt) {
             PersistableBundle flags = new PersistableBundle();
             flags.putBoolean(REMOTE, true);
             flags.putString(RECEIPT, receipt);
@@ -349,6 +469,7 @@ public final class ModuleEntry extends XposedModule {
                 transport.request("close", null, null);
                 inbound.reopened();
                 pendingText = null;
+                pendingImage = null;
                 link.closed();
                 connected = false;
             }

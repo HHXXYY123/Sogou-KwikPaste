@@ -98,15 +98,24 @@ impl Worker {
                 self.client.send_text(text).await?;
                 Ok(json!({"sent": true}))
             }
+            Some("send_image") => {
+                let path = PathBuf::from(input["path"].as_str().ok_or("没有图片")?);
+                self.client.send_image(&path).await?;
+                Ok(json!({"sent": true}))
+            }
             Some("poll") => {
                 let Some(received) = self.client.poll_clipboard_once().await? else {
                     return Ok(json!({}));
                 };
-                let text = match received.content {
+                let mut payload = match received.content {
                     ClipboardContent::Text(text)
                         if !text.trim().is_empty() && text.len() <= MAX_TEXT_BYTES =>
                     {
-                        text
+                        json!({"text": text})
+                    }
+                    ClipboardContent::Image(image) => {
+                        // Java stages a private copy before ack releases the SDK cache.
+                        json!({"image": image.path})
                     }
                     _ => {
                         self.client.acknowledge(received.id).await?;
@@ -115,7 +124,8 @@ impl Worker {
                 };
                 let token = receipt_token(&received.id);
                 self.receipt = Some(received.id);
-                Ok(json!({"text": text, "receipt": token}))
+                payload["receipt"] = json!(token);
+                Ok(payload)
             }
             Some("ack") => {
                 if let Some(receipt) = &self.receipt {
@@ -194,7 +204,11 @@ impl Engine {
                     .map_err(|_| "重新连接超时")??;
                 return Ok(json!({}));
             }
-            timeout(Duration::from_secs(8), worker.command(request))
+            let seconds = match request["op"].as_str() {
+                Some("send_image" | "poll") => 35,
+                _ => 8,
+            };
+            timeout(Duration::from_secs(seconds), worker.command(request))
                 .await
                 .map_err(|_| "请求超时，请检查对端结果")?
         })

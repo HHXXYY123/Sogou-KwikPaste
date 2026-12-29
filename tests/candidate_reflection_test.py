@@ -4,7 +4,9 @@ from clipboard_reflection_test import *
 class CandidateTest(unittest.TestCase):
     def test_commit_wiring(self):
         source = (PRODUCTION / 'ModuleEntry.java').read_text(encoding='utf-8')
-        commit = source.split('else if (inbound.committed(attempt)) {', 1)[1].split('\n        }', 1)[0]
+        image = source.split('private void deliver()', 1)[1].split('private void finishWrite', 1)[0]
+        self.assertLess(image.index('inbound.committed(attempt)'), image.index('candidate.image('))
+        commit = source.split('private void finishWrite', 1)[1].split('else if (inbound.committed(attempt)) {', 1)[1].split('\n        }', 1)[0]
         self.assertIn('String committedText = pendingText;', commit)
         self.assertIn('candidate.committed(committedText)', commit)
         self.assertLess(commit.index('String committedText'), commit.index('pendingText = null'))
@@ -21,9 +23,15 @@ class CandidateTest(unittest.TestCase):
     def test_20_23_2(self):
         self.run_layout('b', 'c9')
 
+    def test_20_23_3(self):
+        self.run_layout('glide', 'd9')
+
     def run_layout(self, factory, notify):
         self.assertTrue((PRODUCTION / 'SogouCandidate.java').exists(), 'optional candidate bridge missing')
         sources = {
+          'android/content/ClipData.java': 'package android.content; public final class ClipData {}',
+          'com/sogou/bu/system/clipboard/a.java': 'package com.sogou.bu.system.clipboard; public interface a { boolean a(android.content.ClipData clip); }',
+          'com/sogou/clipboard/interceptor/b.java': 'package com.sogou.clipboard.interceptor; public final class b implements com.sogou.bu.system.clipboard.a { public static int offers; public boolean a(android.content.ClipData clip){if(clip==null)throw new AssertionError();offers++;return true;} }',
           'io/github/libxposed/api/XposedModule.java': STUB,
           'com/sogou/clipboard/api/b.java': 'package com.sogou.clipboard.api; public interface b {}',
           'com/sogou/clipboard/api/d.java': 'package com.sogou.clipboard.api; public interface d { void b9(int type,int source,String text); }',
@@ -57,7 +65,21 @@ public class CandidateFixture { public static void main(String[] args) throws Th
  module.call(bind,controller,new com.sohu.inputmethod.sogou.clipboard.c()); while(!queue.isEmpty())queue.remove().run(); enabled[0]=true;
  module.call(bind,controller,new com.sohu.inputmethod.sogou.clipboard.c()); while(!queue.isEmpty())queue.remove().run();
  if(com.sogou.clipboard.candidate.b.shown.contains("disabled"))throw new AssertionError("gate retained");
- System.out.println("PASS latest/bind-once/native-cancel/gate/clock/main-dispatch"); }}'''
+ ImageCandidate local=new ImageCandidate(CandidateFixture.class.getClassLoader());
+ SogouCandidate.ImageAction offer=()->local.offer(new android.content.ClipData());
+ controller.b=null; bridge.committed("before-image"); bridge.image(offer); while(!queue.isEmpty())queue.remove().run();
+ if(com.sogou.clipboard.interceptor.b.offers!=0)throw new AssertionError("unbound image");
+ for(int i=0;i<2;i++){module.call(bind,controller,new com.sohu.inputmethod.sogou.clipboard.c()); while(!queue.isEmpty())queue.remove().run();}
+ if(com.sogou.clipboard.interceptor.b.offers!=1||com.sogou.clipboard.candidate.b.shown.contains("before-image"))throw new AssertionError("image replay");
+ bridge.image(offer); while(!queue.isEmpty())queue.remove().run();
+ if(com.sogou.clipboard.interceptor.b.offers!=2)throw new AssertionError("live image");
+ controller.b=null; bridge.image(offer); bridge.committed("after-image"); bridge.discardImage(); while(!queue.isEmpty())queue.remove().run();
+ module.call(bind,controller,new com.sohu.inputmethod.sogou.clipboard.c()); while(!queue.isEmpty())queue.remove().run();
+ if(com.sogou.clipboard.interceptor.b.offers!=2||!com.sogou.clipboard.candidate.b.shown.contains("after-image"))throw new AssertionError("text supersedes image");
+ controller.b=null; bridge.image(offer); bridge.discardImage(); while(!queue.isEmpty())queue.remove().run();
+ module.call(bind,controller,new com.sohu.inputmethod.sogou.clipboard.c()); while(!queue.isEmpty())queue.remove().run();
+ if(com.sogou.clipboard.interceptor.b.offers!=2)throw new AssertionError("discarded image");
+ System.out.println("PASS text/native-image/bind-once/native-cancel/gate/clock/main-dispatch"); }}'''
         }
         factory_path = 'com/caverock/androidsvg/c.java'
         sources = {name: text.replace('b9', notify) for name, text in sources.items()}
@@ -69,11 +91,16 @@ public class CandidateFixture { public static void main(String[] args) throws Th
                                  ('candidate/b.java', 'public String b9(){throw new AssertionError();}')]:
                 key = 'com/sogou/clipboard/' + name
                 sources[key] = sources[key].replace('{', '{' + getter, 1)
+        if factory == 'glide':
+            moved = sources[factory_path].replace('com.caverock.androidsvg', 'com.bumptech.glide.load.engine').replace('class c ', 'class g ')
+            sources[factory_path] = 'package com.caverock.androidsvg; public class c {public static Object b(){return null;}}'
+            factory_path = 'com/bumptech/glide/load/engine/g.java'
+            sources[factory_path] = moved
         with tempfile.TemporaryDirectory(prefix='candidate-', dir=os.environ.get('TMPDIR')) as directory:
             base=Path(directory); paths=[]
             for name, text in sources.items():
                 p=base/name; p.parent.mkdir(parents=True,exist_ok=True); p.write_text(text,encoding='utf-8'); paths.append(str(p))
-            paths.extend(str(PRODUCTION/name) for name in ('SogouCandidate.java', 'InboundReceipt.java'))
+            paths.extend(str(PRODUCTION/name) for name in ('SogouCandidate.java', 'InboundReceipt.java', 'ImageCandidate.java'))
             r=subprocess.run([JAVAC,'--release','17','-d',str(base/'classes'),*paths],capture_output=True,text=True)
             self.assertEqual(r.returncode,0,r.stdout+r.stderr)
             r=subprocess.run([JAVA,'-cp',str(base/'classes'),'local.kwikpaste.sogou.CandidateFixture'],capture_output=True,text=True)
